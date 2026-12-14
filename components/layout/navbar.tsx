@@ -50,7 +50,7 @@ export function Navbar() {
             </a>
           </div>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <span>Exclusive Distributer Of Koenig & Bauer Coding </span>
+            <span>Exclusive Distributor Of Koenig & Bauer Coding </span>
           </div>
         </div>
       </div>
@@ -152,8 +152,10 @@ export function Navbar() {
               ))}
             </div>
 
-            {/* CTA & Mobile Toggle */}
-            <div className="flex items-center gap-4">
+            {/* CTA, Theme Toggle & Mobile Toggle */}
+            <div className="flex items-center gap-2 lg:gap-4">
+              <ThemeToggle />
+
               <Button asChild className="hidden lg:flex glow-teal-sm">
                 <Link href="/contact">Get Quote</Link>
               </Button>
@@ -166,10 +168,6 @@ export function Navbar() {
                 {isMobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
               </button>
             </div>
-            <div>
-      <ThemeToggle />
-      <h1></h1>
-    </div>
           </div>
         </nav>
       </motion.header>

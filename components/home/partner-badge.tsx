@@ -1,29 +1,29 @@
 "use client"
 
 import { ScrollReveal } from "@/components/animations"
-import { Award, Shield, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react"
-import { useRef } from "react"
+import { Award, Shield, CheckCircle, ChevronLeft, ChevronRight, ImageOff } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
 
 const certificates = [
   {
     title: "ISO 9001 Certification",
     description: "Quality Management System",
-    image: "images/certificates/2017.jpg",
+    image: "/images/certificates/2017.jpg",
   },
   {
     title: "Professional Certification",
     description: "Certified Partner",
-     image: "images/certificates/2021.jpg",
+    image: "/images/certificates/2021.jpg",
+  },
+   {
+    title: "Authorized Service Certification",
+    description: "Technical & After-Sales Support",
+    image: "/images/certificates/2023-2024.jpg",
   },
   {
     title: "Authorized Service Certification",
     description: "Technical & After-Sales Support",
-    image: "images/certificates/2023-2024.jpg",
-  },
- {
-    title: "Authorized Service Certification",
-    description: "Technical & After-Sales Support",
-    image: "images/certificates/2026-2027.jpg",
+    image: "/images/certificates/2026-2027.jpg",
   },
   // Add more certificates here
   // {
@@ -32,6 +32,60 @@ const certificates = [
   //   image: "/certificates/certificate-4.jpg",
   // },
 ]
+
+interface CertificateImageProps {
+  src: string
+  alt: string
+}
+
+/**
+ * Certificate image with a fallback card in the same 4:3 frame, so a missing
+ * or broken file shows the expected path instead of an empty box.
+ */
+export function CertificateImage({ src, alt }: CertificateImageProps) {
+  const [hasError, setHasError] = useState(false)
+  const imgRef = useRef<HTMLImageElement>(null)
+
+  // A broken image can fail before React hydrates, in which case onError never
+  // reaches us. Check the already-loaded state once mounted as well.
+  useEffect(() => {
+    const img = imgRef.current
+    if (img && img.complete && img.naturalWidth === 0) {
+      setHasError(true)
+    }
+  }, [src])
+
+  if (hasError) {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center">
+        <ImageOff className="size-7 text-muted-foreground" aria-hidden="true" />
+        <p className="text-sm font-semibold text-muted-foreground">
+          Certificate image missing
+        </p>
+        <p className="text-xs text-muted-foreground/80 break-all leading-relaxed">
+          {src}
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <img
+      ref={imgRef}
+      src={src}
+      alt={alt}
+      onError={() => setHasError(true)}
+      className="
+        w-full
+        h-full
+        object-contain
+        group-hover:scale-105
+        transition-transform
+        duration-500
+      "
+    />
+  )
+}
 
 export function PartnerBadge() {
   const carouselRef = useRef<HTMLDivElement>(null)
@@ -248,17 +302,9 @@ export function PartnerBadge() {
                         justify-center
                       "
                     >
-                      <img
+                      <CertificateImage
                         src={certificate.image}
                         alt={certificate.title}
-                        className="
-                          w-full
-                          h-full
-                          object-contain
-                          group-hover:scale-105
-                          transition-transform
-                          duration-500
-                        "
                       />
                     </div>
 
