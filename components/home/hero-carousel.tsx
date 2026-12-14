@@ -1,0 +1,207 @@
+
+"use client"
+
+import { useState, useEffect, useCallback } from "react"
+import Link from "next/link"
+import Image from "next/image"
+import { motion, AnimatePresence } from "framer-motion"
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { heroSlides } from "@/lib/data"
+import { cn } from "@/lib/utils"
+
+export function HeroCarousel() {
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true)
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
+  }, [])
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
+  }, [])
+
+  useEffect(() => {
+    if (!isAutoPlaying) return
+
+    const interval = setInterval(nextSlide, 8000)
+    return () => clearInterval(interval)
+  }, [isAutoPlaying, nextSlide])
+
+  const slide = heroSlides[currentSlide]
+
+  return (
+    <section className="relative h-[90vh] min-h-[600px] max-h-[900px] overflow-hidden">
+
+      {/* Background Images & Videos */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={slide.id}
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="absolute inset-0"
+        >
+          {slide.video ? (
+            <video
+              key={slide.video}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className="absolute inset-0 w-full h-full object-cover"
+            >
+              <source src={slide.video} type="video/mp4" />
+            </video>
+          ) : slide.image ? (
+            <Image
+              src={slide.image}
+              alt={slide.title}
+              fill
+              className="object-cover"
+              priority
+            />
+          ) : null}
+
+          {/* Overlay Gradients */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Grid Pattern Overlay */}
+      <div className="absolute inset-0 grid-pattern opacity-30" />
+
+      {/* Content */}
+      <div className="relative container mx-auto px-6 h-full flex items-center">
+        <div className="max-w-2xl">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={slide.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -30 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+            >
+              {/* Tagline */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.2 }}
+                className="flex items-center gap-3 mb-6"
+              >
+                <div className="h-px w-12 bg-primary" />
+                <span className="text-primary font-medium tracking-wider uppercase text-sm">
+                  {slide.subtitle}
+                </span>
+              </motion.div>
+
+              {/* Title */}
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-balance"
+              >
+                {slide.title}
+              </motion.h1>
+
+              {/* Description */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed text-pretty max-w-xl"
+              >
+                {slide.description}
+              </motion.p>
+
+              {/* CTA Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="flex flex-wrap items-center gap-4"
+              >
+                <Button asChild size="lg" className="glow-teal group">
+                  <Link href={slide.cta.href}>
+                    {slide.cta.label}
+                    <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </Button>
+
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/contact">Contact Sales</Link>
+                </Button>
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Navigation Arrows */}
+      <div className="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+        <button
+          onClick={prevSlide}
+          onMouseEnter={() => setIsAutoPlaying(false)}
+          onMouseLeave={() => setIsAutoPlaying(true)}
+          className="size-12 rounded-full glass flex items-center justify-center hover:bg-primary/20 transition-colors"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft className="size-6" />
+        </button>
+
+        <button
+          onClick={nextSlide}
+          onMouseEnter={() => setIsAutoPlaying(false)}
+          onMouseLeave={() => setIsAutoPlaying(true)}
+          className="size-12 rounded-full glass flex items-center justify-center hover:bg-primary/20 transition-colors"
+          aria-label="Next slide"
+        >
+          <ChevronRight className="size-6" />
+        </button>
+      </div>
+
+      {/* Slide Indicators */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3">
+        {heroSlides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentSlide(index)}
+            className={cn(
+              "h-2 rounded-full transition-all duration-300",
+              index === currentSlide
+                ? "w-12 bg-primary"
+                : "w-2 bg-white/30 hover:bg-white/50"
+            )}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1 }}
+        className="absolute bottom-8 left-6 flex items-center gap-3"
+      >
+        <div className="flex flex-col items-center">
+          <span className="text-xs text-muted-foreground mb-2 [writing-mode:vertical-lr] rotate-180">
+            Scroll
+          </span>
+
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="w-px h-12 bg-gradient-to-b from-primary to-transparent"
+          />
+        </div>
+      </motion.div>
+
+    </section>
+  )
+}
