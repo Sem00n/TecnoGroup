@@ -33,7 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const categoryLabel = getProductCategoryLabel(product.category)
-  const description = `${product.name} (${product.tag}) from Tecno Germany International, exclusive distributor of Koenig & Bauer Coding in Egypt. Part of our ${categoryLabel} range.`
+  const description =
+    product.description ??
+    `${product.name} (${product.tag}) from Tecno Germany International, exclusive distributor of Koenig & Bauer Coding in Egypt. Part of our ${categoryLabel} range.`
 
   return {
     title: product.name,
@@ -132,7 +134,13 @@ export default async function ProductPage({ params }: Props) {
                 <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold mb-4">
                   {product.name}
                 </h1>
-                <p className="text-xl text-primary font-medium mb-8">{product.tag}</p>
+                <p className="text-xl text-primary font-medium mb-4">{product.tag}</p>
+
+                {product.description && (
+                  <p className="text-muted-foreground leading-relaxed mb-8 max-w-xl text-pretty">
+                    {product.description}
+                  </p>
+                )}
 
                 {/* CTAs */}
                 <div className="flex flex-wrap gap-3">

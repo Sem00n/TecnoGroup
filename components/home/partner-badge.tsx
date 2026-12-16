@@ -6,23 +6,23 @@ import { useEffect, useRef, useState } from "react"
 
 const certificates = [
   {
-    title: "ISO 9001 Certification",
-    description: "Quality Management System",
+    title: "Authorized Distributor for Egypt",
+    description: "KBA-Metronic, January 2017",
     image: "/images/certificates/2017.jpg",
   },
   {
-    title: "Professional Certification",
-    description: "Certified Partner",
+    title: "Only Authorized Distributor for Egypt",
+    description: "Koenig & Bauer, October 2021",
     image: "/images/certificates/2021.jpg",
   },
-   {
-    title: "Authorized Service Certification",
-    description: "Technical & After-Sales Support",
+  {
+    title: "Sole Distributor of Koenig & Bauer Coding",
+    description: "Egypt, valid for 2023 and 2024",
     image: "/images/certificates/2023-2024.jpg",
   },
   {
-    title: "Authorized Service Certification",
-    description: "Technical & After-Sales Support",
+    title: "Sole Distributor of Koenig & Bauer Coding",
+    description: "Egypt, valid for 2026 and 2027",
     image: "/images/certificates/2026-2027.jpg",
   },
   // Add more certificates here
@@ -203,15 +203,9 @@ export function PartnerBadge() {
                 Our Certifications
               </p>
 
-              <h3 className="text-3xl md:text-4xl font-bold mb-4">
+              <h3 className="text-3xl md:text-4xl font-bold">
                 Quality & Professional Standards
               </h3>
-
-              <p className="text-muted-foreground max-w-2xl mx-auto leading-7">
-                Our certifications reflect our commitment to quality,
-                reliability, and maintaining high professional standards
-                across our operations.
-              </p>
 
             </div>
 
