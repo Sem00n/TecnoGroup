@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Phone, Mail, MapPin, Linkedin, Facebook, ArrowUp } from "lucide-react"
+import { Phone, Mail, MapPin, Facebook, ArrowUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { navigation } from "@/lib/data"
 import { ScrollReveal, AnimatedLine } from "@/components/animations"
@@ -154,13 +154,6 @@ export function Footer() {
               </p>
               <div className="flex items-center gap-4">
                 <a
-                  href="https://www.linkedin.com/company/18405007/admin/dashboard/"
-                  className="size-10 rounded-lg bg-muted flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-colors"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="size-5" />
-                </a>
-                <a
                   href="https://www.facebook.com/TecnoGroupInternational/"
                   className="size-10 rounded-lg bg-muted flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-colors"
                   aria-label="Facebook"
@@ -261,17 +254,6 @@ export function Footer() {
           <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} Tecno Germany Int. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            {navigation.legal.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-muted-foreground hover:text-primary transition-colors text-sm"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
 

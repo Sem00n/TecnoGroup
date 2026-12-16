@@ -38,7 +38,7 @@ export function CTABanner() {
 
               <MagneticButton>
                 <Button asChild variant="outline" size="lg" className="group text-lg px-8 py-6">
-                  <a href="tel:+20123456789">
+                  <a href="tel:+201227438215">
                     <Phone className="size-5" />
                     Call Us Now
                   </a>

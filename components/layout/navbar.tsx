@@ -40,10 +40,11 @@ export function Navbar() {
       <div className="hidden lg:block bg-industrial-darker border-b border-border/50">
         <div className="container mx-auto px-6 py-2 flex items-center justify-between">
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <a href="tel:+20123456789" className="flex items-center gap-2 hover:text-primary transition-colors">
+            <span className="flex items-center gap-2">
               <Phone className="size-4" />
-              <span>+201227438215</span> <span>+201277794876</span>
-            </a>
+              <a href="tel:+201227438215" className="hover:text-primary transition-colors">+201227438215</a>
+              <a href="tel:+201277794876" className="hover:text-primary transition-colors">+201277794876</a>
+            </span>
             <a href="mailto:sales@tgi-coding.com" className="flex items-center gap-2 hover:text-primary transition-colors">
               <Mail className="size-4" />
               <span>sales@tgi-coding.com</span>
@@ -233,13 +234,17 @@ export function Navbar() {
                 </div>
 
                 <div className="pt-6 border-t border-border space-y-4">
-                  <a href="tel:+20123456789" className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors">
+                  <a href="tel:+201227438215" className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors">
                     <Phone className="size-5" />
-                    <span>+20 123 456 789</span>
+                    <span>+201227438215</span>
                   </a>
-                  <a href="mailto:info@tecnogermany.com" className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors">
+                  <a href="tel:+201277794876" className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors">
+                    <Phone className="size-5" />
+                    <span>+201277794876</span>
+                  </a>
+                  <a href="mailto:sales@tgi-coding.com" className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors">
                     <Mail className="size-5" />
-                    <span>info@tecnogermany.com</span>
+                    <span>sales@tgi-coding.com</span>
                   </a>
                 </div>
               </div>
