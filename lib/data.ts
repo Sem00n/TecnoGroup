@@ -593,8 +593,6 @@ export const heroSlides: HeroSlide[] = [
       "Print expiry dates, production dates, batch codes, QR codes, and variable data with high-speed industrial inkjet systems built for modern manufacturing.",
     cta: { label: "Explore Technologies", href: "/technologies" },
     image: "/images/hero/herro.jpg",
-    video: "/videos/hero/hero-line.mp4",
-    videoDarkScrim: true,
   },
   {
     id: "2",
@@ -613,6 +611,16 @@ export const heroSlides: HeroSlide[] = [
       "From installation to preventive maintenance and fast technical support, we help manufacturers minimize downtime and maintain consistent production.",
     cta: { label: "Our Services", href: "/services" },
     video: "/images/hero/technician-maintenance.mp4",
+  },
+  {
+    id: "4",
+    title: "Built for Continuous Production",
+    subtitle: "On the Line",
+    description: "Watch the line run at full speed.",
+    cta: { label: "Explore Technologies", href: "/technologies" },
+    image: "/images/hero/hero-line-poster.jpg",
+    video: "/videos/hero/hero-line.mp4",
+    videoDarkScrim: true,
   },
 ]
 
