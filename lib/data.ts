@@ -592,7 +592,7 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Print expiry dates, production dates, batch codes, QR codes, and variable data with high-speed industrial inkjet systems built for modern manufacturing.",
     cta: { label: "Explore Technologies", href: "/technologies" },
-    image: "/images/hero/hero-laser-card.jpg",
+    image: "/images/hero/herro.jpg",
     video: "/videos/hero/hero-line.mp4",
     videoDarkScrim: true,
   },
