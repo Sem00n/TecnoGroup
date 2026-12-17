@@ -65,17 +65,13 @@ export function HeroCarousel() {
                 playsInline
                 preload="auto"
                 poster={slide.image}
-                className={cn(
-                  "absolute inset-0 w-full h-full object-cover",
-                  // A low-resolution clip only reads as depth against a dark scrim,
-                  // so it stays out of the light theme, which keeps the still instead.
-                  slide.videoDarkOnly && "hidden dark:block"
-                )}
+                className="absolute inset-0 w-full h-full object-cover"
               >
                 <source src={slide.video} type="video/mp4" />
               </video>
 
-              {slide.videoDarkOnly ? (
+              {/* Extra scrim in dark, where the overlay is a shadow rather than a veil */}
+              {slide.videoDarkScrim ? (
                 <div className="absolute inset-0 hidden dark:block bg-black/40" />
               ) : null}
             </>

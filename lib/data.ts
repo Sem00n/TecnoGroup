@@ -579,8 +579,8 @@ export interface HeroSlide {
   };
   image?: string;
   video?: string;
-  /** Play the video only in dark mode; light mode keeps the still image. */
-  videoDarkOnly?: boolean;
+  /** Extra dark scrim over the video in dark mode, where the overlay is a shadow. */
+  videoDarkScrim?: boolean;
   videoPanel?: string;
 }
 
@@ -594,7 +594,7 @@ export const heroSlides: HeroSlide[] = [
     cta: { label: "Explore Technologies", href: "/technologies" },
     image: "/images/hero/hero-laser-card.jpg",
     video: "/videos/hero/hero-line.mp4",
-    videoDarkOnly: true,
+    videoDarkScrim: true,
   },
   {
     id: "2",
