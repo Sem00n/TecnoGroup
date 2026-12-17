@@ -579,6 +579,9 @@ export interface HeroSlide {
   };
   image?: string;
   video?: string;
+  /** Play the video only in dark mode; light mode keeps the still image. */
+  videoDarkOnly?: boolean;
+  videoPanel?: string;
 }
 
 export const heroSlides: HeroSlide[] = [
@@ -589,7 +592,9 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Print expiry dates, production dates, batch codes, QR codes, and variable data with high-speed industrial inkjet systems built for modern manufacturing.",
     cta: { label: "Explore Technologies", href: "/technologies" },
-    image: "/images/hero/herro.jpg",
+    image: "/images/hero/hero-laser-card.jpg",
+    video: "/videos/hero/hero-line.mp4",
+    videoDarkOnly: true,
   },
   {
     id: "2",

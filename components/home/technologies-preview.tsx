@@ -52,7 +52,7 @@ const categories = [
 
 export function TechnologiesPreview() {
   return (
-    <section className="relative py-24 overflow-hidden">
+    <section id="tech" className="relative py-24 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 gradient-mesh opacity-50" />
 

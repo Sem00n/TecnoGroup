@@ -44,18 +44,41 @@ export function HeroCarousel() {
           transition={{ duration: 1, ease: "easeOut" }}
           className="absolute inset-0"
         >
-          {slide.video ? (
-            <video
-              key={slide.video}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              className="absolute inset-0 w-full h-full object-cover"
-            >
-              <source src={slide.video} type="video/mp4" />
-            </video>
+          {slide.video && !slide.videoPanel ? (
+            <>
+              {/* Still image sits underneath: it is the poster and what light mode shows */}
+              {slide.image ? (
+                <Image
+                  src={slide.image}
+                  alt={slide.title}
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              ) : null}
+
+              <video
+                key={slide.video}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={slide.image}
+                className={cn(
+                  "absolute inset-0 w-full h-full object-cover",
+                  // A low-resolution clip only reads as depth against a dark scrim,
+                  // so it stays out of the light theme, which keeps the still instead.
+                  slide.videoDarkOnly && "hidden dark:block"
+                )}
+              >
+                <source src={slide.video} type="video/mp4" />
+              </video>
+
+              {slide.videoDarkOnly ? (
+                <div className="absolute inset-0 hidden dark:block bg-black/40" />
+              ) : null}
+            </>
           ) : slide.image ? (
             <Image
               src={slide.image}
@@ -71,6 +94,26 @@ export function HeroCarousel() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         </motion.div>
       </AnimatePresence>
+
+      {/* Video Panel (variant B) */}
+      {slide.videoPanel ? (
+        <div className="absolute right-6 xl:right-12 top-1/2 -translate-y-1/2 hidden lg:block w-[40%] max-w-[560px] z-10">
+          <div className="relative aspect-video rounded-2xl overflow-hidden ring-1 ring-white/20 shadow-2xl bg-black">
+            <video
+              key={slide.videoPanel}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster={slide.image}
+              className="absolute inset-0 w-full h-full object-cover"
+            >
+              <source src={slide.videoPanel} type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      ) : null}
 
       {/* Grid Pattern Overlay */}
       <div className="absolute inset-0 grid-pattern opacity-30" />
