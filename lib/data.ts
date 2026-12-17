@@ -596,12 +596,13 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "2",
-    title: "German Technology. Local Expertise.",
-    subtitle: "Trusted Partner",
-    description:
-      "Official Koenig & Bauer Coding solutions for food, beverage, pharmaceutical, cosmetic, cable, packaging, and industrial manufacturing..",
-    cta: { label: "View Industries", href: "/industries" },
-    image: "/images/hero/hero-2.jpg",
+    title: "Built for Continuous Production",
+    subtitle: "On the Line",
+    description: "Watch the line run at full speed.",
+    cta: { label: "Explore Technologies", href: "/technologies" },
+    image: "/images/hero/hero-line-poster.jpg",
+    video: "/videos/hero/hero-line.mp4",
+    videoDarkScrim: true,
   },
   {
     id: "3",
@@ -611,16 +612,6 @@ export const heroSlides: HeroSlide[] = [
       "From installation to preventive maintenance and fast technical support, we help manufacturers minimize downtime and maintain consistent production.",
     cta: { label: "Our Services", href: "/services" },
     video: "/images/hero/technician-maintenance.mp4",
-  },
-  {
-    id: "4",
-    title: "Built for Continuous Production",
-    subtitle: "On the Line",
-    description: "Watch the line run at full speed.",
-    cta: { label: "Explore Technologies", href: "/technologies" },
-    image: "/images/hero/hero-line-poster.jpg",
-    video: "/videos/hero/hero-line.mp4",
-    videoDarkScrim: true,
   },
 ]
 
