@@ -43,7 +43,7 @@ const categories = [
   {
     id: "vision",
     name: categoryLabels.vision,
-    description: "100% code verification and inspection",
+    description: "High economic efficiency and reliable operation for brilliant prints.",
     icon: Eye,
     image: "/images/categories/vision.jpg",
     color: "from-primary/20 to-accent/20",
