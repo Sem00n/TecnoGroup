@@ -43,7 +43,7 @@ const categories = [
   {
     id: "vision",
     name: categoryLabels.vision,
-    description: "High economic efficiency and reliable operation for brilliant prints.",
+    description: "Hot-foil coding for labels and flexible film",
     icon: Eye,
     image: "/images/categories/vision.jpg",
     color: "from-primary/20 to-accent/20",
