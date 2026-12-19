@@ -135,7 +135,7 @@ export default async function ProductDetailPage({ params }: Props) {
                     </a>
                   </Button>
                   <Button variant="outline" size="icon" asChild>
-                    <a href="sales@tgi-coding.com" aria-label="Email us">
+                    <a href="mailto:sales@tgi-coding.com" aria-label="Email us">
                       <Mail className="size-4" />
                     </a>
                   </Button>
@@ -271,7 +271,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href="tel:+20123456789">
+                <a href="tel:+201227438215">
                   <Phone className="size-4" />
                   Speak to an Expert
                 </a>

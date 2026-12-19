@@ -144,3 +144,129 @@
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
 }
+/* ==========================================================================
+   Surface and backdrop utilities
+
+   These class names are used throughout the app (cards, section backdrops,
+   primary CTAs) but were never defined, so every one of those elements was
+   rendering with no surface at all. Values below are derived from the theme
+   tokens above, so light and dark both follow the palette instead of being
+   hard-coded.
+
+   Cost note: no backdrop blur on cards. Cards sit on gradients, so a blur
+   would only cost paint time and buy nothing. The only backdrop-filter is on
+   .glass, which is a handful of small elements over photography.
+   ========================================================================== */
+@layer components {
+  /* Small frosted surface that floats over an image or video: the hero
+     carousel arrows and the industry badge on /industries. */
+  .glass {
+    background-color: color-mix(in oklab, var(--card) 58%, transparent);
+    border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.45),
+      0 6px 18px -10px oklch(0 0 0 / 0.5);
+  }
+
+  .dark .glass {
+    background-color: color-mix(in oklab, var(--card) 55%, transparent);
+    border-color: color-mix(in oklab, oklch(1 0 0) 16%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.08),
+      0 6px 18px -10px oklch(0 0 0 / 0.75);
+  }
+
+  /* The standard content surface: translucent card, hairline border, a light
+     top edge so it reads as a raised panel in both themes. */
+  .glass-card {
+    position: relative;
+    /* The category pill in the products showcase sits at z-index -10 inside this
+       card. Isolating the card keeps that pill above the card's own background
+       instead of sinking behind it. */
+    isolation: isolate;
+    border-radius: calc(var(--radius) + 4px);
+    border: 1px solid color-mix(in oklab, var(--border) 90%, transparent);
+    background-color: color-mix(in oklab, var(--card) 78%, transparent);
+    background-image: linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--card) 62%, transparent) 0%,
+      color-mix(in oklab, var(--card) 90%, transparent) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.5),
+      0 18px 40px -32px oklch(0.2 0.02 200 / 0.55);
+  }
+
+  .dark .glass-card {
+    border-color: var(--border);
+    background-color: color-mix(in oklab, var(--card) 74%, transparent);
+    background-image: linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--card) 60%, transparent) 0%,
+      color-mix(in oklab, var(--card) 88%, transparent) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.06),
+      0 18px 40px -30px oklch(0 0 0 / 0.9);
+  }
+
+  /* Teal halo under the primary CTAs: a hairline ring plus a soft drop glow. */
+  .glow-teal {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 32%, transparent),
+      0 12px 30px -12px color-mix(in oklab, var(--primary) 70%, transparent);
+    transition: box-shadow 300ms ease, background-color 300ms ease;
+  }
+
+  .glow-teal:hover {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 48%, transparent),
+      0 16px 38px -10px color-mix(in oklab, var(--primary) 85%, transparent);
+  }
+
+  /* Same idea, one step quieter, for compact buttons in the navbar, footer
+     and inline card actions. */
+  .glow-teal-sm {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 24%, transparent),
+      0 6px 16px -10px color-mix(in oklab, var(--primary) 65%, transparent);
+    transition: box-shadow 300ms ease, background-color 300ms ease;
+  }
+
+  .glow-teal-sm:hover {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 36%, transparent),
+      0 8px 20px -8px color-mix(in oklab, var(--primary) 80%, transparent);
+  }
+
+  /* Section backdrop: four soft teal blobs, the industrial "mesh" wash. */
+  .gradient-mesh {
+    background-image:
+      radial-gradient(60% 60% at 8% 4%, color-mix(in oklab, var(--primary) 26%, transparent) 0%, transparent 70%),
+      radial-gradient(50% 55% at 92% 10%, color-mix(in oklab, var(--accent) 30%, transparent) 0%, transparent 72%),
+      radial-gradient(55% 60% at 78% 96%, color-mix(in oklab, var(--primary) 18%, transparent) 0%, transparent 70%),
+      radial-gradient(45% 50% at 18% 88%, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 72%);
+  }
+
+  /* Engineering grid: 64px teal hairlines, offset by one pixel so no half
+     line sits on the section edge. */
+  .grid-pattern {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--primary) 30%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--primary) 30%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+  }
+
+  /* A single soft teal blob, used as a corner accent behind sections. */
+  .gradient-radial-teal {
+    background-image: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in oklab, var(--primary) 55%, transparent) 0%,
+      color-mix(in oklab, var(--primary) 18%, transparent) 45%,
+      transparent 70%
+    );
+  }
+}

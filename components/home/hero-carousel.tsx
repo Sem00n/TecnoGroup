@@ -1,7 +1,6 @@
-
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
@@ -10,9 +9,20 @@ import { Button } from "@/components/ui/button"
 import { heroSlides } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
+const SLIDE_DURATION = 8000
+const CROSSFADE_MS = 450
+
 export function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
+  // Slides whose video element has been mounted. The active slide and the next
+  // one are warmed so the clip is buffered before it is ever on screen.
+  const [mountedVideos, setMountedVideos] = useState<number[]>([])
+  const [playingVideos, setPlayingVideos] = useState<number[]>([])
+  const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({})
+  // Content animates on slide changes, but the first slide is painted as-is so
+  // the hero is never empty while the JavaScript bundle is still loading.
+  const isFirstRender = useRef(true)
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
@@ -23,54 +33,140 @@ export function HeroCarousel() {
   }, [])
 
   useEffect(() => {
+    isFirstRender.current = false
+  }, [])
+
+  useEffect(() => {
     if (!isAutoPlaying) return
 
-    const interval = setInterval(nextSlide, 8000)
+    const interval = setInterval(nextSlide, SLIDE_DURATION)
     return () => clearInterval(interval)
   }, [isAutoPlaying, nextSlide])
+
+  // Mount the current video and the one after it, and keep them mounted so a
+  // slide change never restarts a download.
+  useEffect(() => {
+    const upcoming = [currentSlide, (currentSlide + 1) % heroSlides.length]
+    setMountedVideos((prev) => {
+      const added = upcoming.filter(
+        (index) =>
+          (heroSlides[index]?.video || heroSlides[index]?.videoPanel) && !prev.includes(index)
+      )
+      return added.length ? [...prev, ...added] : prev
+    })
+  }, [currentSlide])
+
+  // Play only the slide that is on screen; the warmed one stays paused and buffered.
+  useEffect(() => {
+    for (const [key, video] of Object.entries(videoRefs.current)) {
+      const index = Number(key)
+      if (!video) continue
+      if (index === currentSlide) {
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    }
+  }, [currentSlide, mountedVideos])
 
   const slide = heroSlides[currentSlide]
 
   return (
-    <section className="relative h-[90vh] min-h-[600px] max-h-[900px] overflow-hidden">
+    <section
+      className="relative h-[90vh] min-h-[600px] max-h-[900px] overflow-hidden"
+      aria-roledescription="carousel"
+    >
+      {/*
+        Every slide's still image is in the DOM from the first paint, stacked and
+        cross-faded. A slide change never leaves the hero empty: the incoming
+        still is already decoded and fades in over the outgoing one.
+      */}
+      <div className="absolute inset-0">
+        {heroSlides.map((item, index) => {
+          const isActive = index === currentSlide
+          const isVideoMounted = mountedVideos.includes(index)
+          const isVideoPlaying = playingVideos.includes(index)
 
-      {/* Background Images & Videos */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={slide.id}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="absolute inset-0"
-        >
-          {slide.video ? (
-            <video
-              key={slide.video}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              className="absolute inset-0 w-full h-full object-cover"
+          return (
+            <div
+              key={item.id}
+              aria-hidden={!isActive}
+              className={cn(
+                "absolute inset-0 transition-opacity ease-out",
+                isActive ? "opacity-100" : "pointer-events-none opacity-0"
+              )}
+              style={{ transitionDuration: `${CROSSFADE_MS}ms` }}
             >
-              <source src={slide.video} type="video/mp4" />
-            </video>
-          ) : slide.image ? (
-            <Image
-              src={slide.image}
-              alt={slide.title}
-              fill
-              className="object-cover"
-              priority
-            />
-          ) : null}
+              {item.image ? (
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="100vw"
+                  priority={index === 0}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  className="object-cover"
+                />
+              ) : null}
 
-          {/* Overlay Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-        </motion.div>
-      </AnimatePresence>
+              {item.video && !item.videoPanel && isVideoMounted ? (
+                <video
+                  ref={(element) => {
+                    videoRefs.current[index] = element
+                  }}
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster={item.image}
+                  onPlaying={() =>
+                    setPlayingVideos((prev) => (prev.includes(index) ? prev : [...prev, index]))
+                  }
+                  className={cn(
+                    "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
+                    isVideoPlaying ? "opacity-100" : "opacity-0"
+                  )}
+                >
+                  <source src={item.video} type="video/mp4" />
+                </video>
+              ) : null}
+
+              {/* Video panel (variant B): a framed clip beside the copy */}
+              {item.videoPanel && isVideoMounted ? (
+                <div className="absolute right-6 xl:right-12 top-1/2 -translate-y-1/2 hidden lg:block w-[40%] max-w-[560px] z-10">
+                  <div className="relative aspect-video rounded-2xl overflow-hidden ring-1 ring-white/20 shadow-2xl bg-black">
+                    <video
+                      ref={(element) => {
+                        videoRefs.current[index] = element
+                      }}
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      poster={item.image}
+                      onPlaying={() =>
+                        setPlayingVideos((prev) => (prev.includes(index) ? prev : [...prev, index]))
+                      }
+                      className="absolute inset-0 h-full w-full object-cover"
+                    >
+                      <source src={item.videoPanel} type="video/mp4" />
+                    </video>
+                  </div>
+                </div>
+              ) : null}
+
+              {/* Extra scrim in dark, where the overlay is a shadow rather than a veil */}
+              {item.videoDarkScrim ? (
+                <div className="absolute inset-0 hidden dark:block bg-black/40" />
+              ) : null}
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Overlay Gradients */}
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
 
       {/* Grid Pattern Overlay */}
       <div className="absolute inset-0 grid-pattern opacity-30" />
@@ -81,16 +177,16 @@ export function HeroCarousel() {
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={isFirstRender.current ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
+              exit={{ opacity: 0, y: -24 }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
             >
               {/* Tagline */}
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
+                initial={isFirstRender.current ? false : { opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
+                transition={{ delay: isFirstRender.current ? 0 : 0.1 }}
                 className="flex items-center gap-3 mb-6"
               >
                 <div className="h-px w-12 bg-primary" />
@@ -101,9 +197,9 @@ export function HeroCarousel() {
 
               {/* Title */}
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={isFirstRender.current ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
+                transition={{ delay: isFirstRender.current ? 0 : 0.15 }}
                 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-balance"
               >
                 {slide.title}
@@ -111,9 +207,9 @@ export function HeroCarousel() {
 
               {/* Description */}
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={isFirstRender.current ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
+                transition={{ delay: isFirstRender.current ? 0 : 0.2 }}
                 className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed text-pretty max-w-xl"
               >
                 {slide.description}
@@ -121,9 +217,9 @@ export function HeroCarousel() {
 
               {/* CTA Buttons */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={isFirstRender.current ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
+                transition={{ delay: isFirstRender.current ? 0 : 0.25 }}
                 className="flex flex-wrap items-center gap-4"
               >
                 <Button asChild size="lg" className="glow-teal group">
@@ -143,7 +239,7 @@ export function HeroCarousel() {
       </div>
 
       {/* Navigation Arrows */}
-      <div className="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+      <div className="absolute right-6 top-1/2 -translate-y-1/2 hidden md:flex flex-col gap-3">
         <button
           onClick={prevSlide}
           onMouseEnter={() => setIsAutoPlaying(false)}
@@ -167,9 +263,9 @@ export function HeroCarousel() {
 
       {/* Slide Indicators */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3">
-        {heroSlides.map((_, index) => (
+        {heroSlides.map((item, index) => (
           <button
-            key={index}
+            key={item.id}
             onClick={() => setCurrentSlide(index)}
             className={cn(
               "h-2 rounded-full transition-all duration-300",

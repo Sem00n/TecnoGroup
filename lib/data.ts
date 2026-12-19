@@ -562,11 +562,6 @@ export const navigation = {
     { name: "News", href: "/news" },
     { name: "Contact", href: "/contact" },
   ],
-  legal: [
-    { name: "Privacy Policy", href: "/privacy" },
-    { name: "Terms of Service", href: "/terms" },
-    { name: "Cookie Policy", href: "/cookies" },
-  ],
 }
 
 // ============================================
@@ -584,6 +579,9 @@ export interface HeroSlide {
   };
   image?: string;
   video?: string;
+  /** Extra dark scrim over the video in dark mode, where the overlay is a shadow. */
+  videoDarkScrim?: boolean;
+  videoPanel?: string;
 }
 
 export const heroSlides: HeroSlide[] = [
@@ -594,16 +592,17 @@ export const heroSlides: HeroSlide[] = [
     description:
       "Print expiry dates, production dates, batch codes, QR codes, and variable data with high-speed industrial inkjet systems built for modern manufacturing.",
     cta: { label: "Explore Technologies", href: "/technologies" },
-    image: "/images/hero/herro.jpg",
+    image: "/images/hero/herro.webp",
   },
   {
     id: "2",
-    title: "German Technology. Local Expertise.",
-    subtitle: "Trusted Partner",
-    description:
-      "Official Koenig & Bauer Coding solutions for food, beverage, pharmaceutical, cosmetic, cable, packaging, and industrial manufacturing..",
-    cta: { label: "View Industries", href: "/industries" },
-    image: "/images/hero/hero-2.jpg",
+    title: "Built for Continuous Production",
+    subtitle: "On the Line",
+    description: "Watch the line run at full speed.",
+    cta: { label: "Explore Technologies", href: "/technologies" },
+    image: "/images/hero/hero-line-poster.webp",
+    video: "/videos/hero/hero-line.mp4",
+    videoDarkScrim: true,
   },
   {
     id: "3",
@@ -612,7 +611,8 @@ export const heroSlides: HeroSlide[] = [
     description:
       "From installation to preventive maintenance and fast technical support, we help manufacturers minimize downtime and maintain consistent production.",
     cta: { label: "Our Services", href: "/services" },
-    video: "/images/hero/technician-maintenance.mp4",
+    image: "/images/hero/technician-poster.webp",
+    video: "/videos/hero/technician-maintenance.mp4",
   },
 ]
 
