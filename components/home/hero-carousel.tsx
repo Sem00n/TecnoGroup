@@ -239,7 +239,7 @@ export function HeroCarousel() {
       </div>
 
       {/* Navigation Arrows */}
-      <div className="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+      <div className="absolute right-6 top-1/2 -translate-y-1/2 hidden md:flex flex-col gap-3">
         <button
           onClick={prevSlide}
           onMouseEnter={() => setIsAutoPlaying(false)}
