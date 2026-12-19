@@ -33,3 +33,43 @@ To learn more, take a look at the following resources:
 - [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
 
 <a href="https://v0.app/chat/api/kiro/clone/Sem00n/v0-tgi" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+
+## Languages (Arabic / English)
+
+The site is bilingual. Every page lives under a locale segment:
+
+- `/en/...` English (default)
+- `/ar/...` Arabic, right to left
+
+`proxy.ts` sends any request without a locale to the visitor's language: the
+`saved NEXT_LOCALE` cookie first, then the browser's `Accept-Language`, then
+English. `/` therefore never renders on its own.
+
+### Where the copy lives
+
+| File | Contents |
+| --- | --- |
+| `lib/i18n/messages/en.ts` | Every visible English string |
+| `lib/i18n/messages/ar.ts` | The same keys in Arabic (typed against `en`, so a missing key fails the build) |
+| `lib/i18n/config.ts` | Locale list, direction, cookie name, path helpers |
+| `lib/i18n/index.ts` | `getMessages(locale)` and the `{placeholder}` filler |
+| `lib/content.ts` | Merges the structural data in `lib/data.ts` and `lib/products.ts` with the copy |
+
+`lib/data.ts` and `lib/products.ts` hold ids, images, links and specification
+values only. To change wording, edit the message files; to add a machine, edit
+the structural files and add its copy to both message files.
+
+Machine names and model numbers stay in Latin script in both languages.
+
+### Adding a string
+
+1. Add the key to `en.ts`.
+2. Add the same key to `ar.ts` (TypeScript will tell you if you forget).
+3. Use it: `const { messages } = useI18n()` in a client component, or
+   `getMessages(locale)` in a server component.
+
+### Language switcher
+
+`components/i18n/language-switcher.tsx`, shown in the header, the mobile menu
+and the footer. It writes the `NEXT_LOCALE` cookie and pushes the same path in
+the other locale, so the visitor keeps their place and their choice.

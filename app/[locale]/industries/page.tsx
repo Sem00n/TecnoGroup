@@ -1,12 +1,14 @@
-"use client"
-
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { Navbar, Footer } from "@/components/layout"
-import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard, Parallax } from "@/components/animations"
-import { industries } from "@/lib/data"
+import { ScrollReveal, Parallax } from "@/components/animations"
+import { buildIndustries } from "@/lib/content"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, CheckCircle, Pill, Utensils, Sparkles, Car, Cpu, Building, AlertTriangle } from "lucide-react"
+import { getMessages } from "@/lib/i18n"
+import { isLocale, localePath } from "@/lib/i18n/config"
+import { buildPageMetadata } from "@/lib/seo"
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   pill: Pill,
@@ -17,7 +19,33 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   building: Building,
 }
 
-export default function IndustriesPage() {
+interface PageProps {
+  params: Promise<{ locale: string }>
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  const m = getMessages(locale)
+
+  return buildPageMetadata({
+    locale,
+    path: "/industries",
+    title: m.industriesPage.eyebrow,
+    description: m.industriesPage.description,
+    image: "/images/industries/food-beverage.jpg",
+  })
+}
+
+export default async function IndustriesPage({ params }: PageProps) {
+  const { locale } = await params
+  if (!isLocale(locale)) return null
+
+  const messages = getMessages(locale)
+  const m = messages.industriesPage
+  const industries = buildIndustries(messages)
+  const contactHref = localePath(locale, "/contact")
+
   return (
     <main className="min-h-screen">
       <Navbar />
@@ -32,15 +60,13 @@ export default function IndustriesPage() {
             <div className="flex items-center justify-center gap-3 mb-6">
               <div className="h-px w-12 bg-primary" />
               <span className="text-primary font-medium tracking-wider uppercase text-sm">
-                Industries We Serve
+                {m.eyebrow}
               </span>
               <div className="h-px w-12 bg-primary" />
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance">
-              Solutions for Every Sector
-            </h1>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance">{m.title}</h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">
-              From pharmaceutical serialization to automotive traceability, we deliver tailored coding solutions that meet your industry&apos;s unique requirements.
+              {m.description}
             </p>
           </ScrollReveal>
         </div>
@@ -58,29 +84,23 @@ export default function IndustriesPage() {
             className={`relative py-24 overflow-hidden ${isEven ? "" : "bg-muted/20"}`}
           >
             {isEven && <div className="absolute inset-0 gradient-mesh opacity-30" />}
-            
+
             <div className="relative container mx-auto px-6">
-              <div className={`flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} items-center gap-12 lg:gap-16`}>
+              <div
+                className={`flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} items-center gap-12 lg:gap-16`}
+              >
                 {/* Image */}
-                <ScrollReveal
-                  direction={isEven ? "left" : "right"}
-                  className="w-full lg:w-1/2"
-                >
+                <ScrollReveal direction={isEven ? "left" : "right"} className="w-full lg:w-1/2">
                   <Parallax speed={0.1}>
                     <div className="relative h-[400px] lg:h-[500px] rounded-2xl overflow-hidden">
-                      <Image
-                        src={industry.image}
-                        alt={industry.name}
-                        fill
-                        className="object-cover"
-                      />
+                      <Image src={industry.image} alt={industry.name} fill className="object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-                      
+
                       {/* Industry Badge */}
-                      <div className="absolute bottom-6 left-6">
+                      <div className="absolute bottom-6 start-6">
                         <div className="flex items-center gap-3 glass px-4 py-3 rounded-xl">
                           <div className="size-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                            <Icon className="size-6 text-primary" />
+                            <Icon className="size-6 text-primary" aria-hidden="true" />
                           </div>
                           <span className="font-semibold text-lg">{industry.name}</span>
                         </div>
@@ -90,24 +110,19 @@ export default function IndustriesPage() {
                 </ScrollReveal>
 
                 {/* Content */}
-                <ScrollReveal
-                  direction={isEven ? "right" : "left"}
-                  className="w-full lg:w-1/2"
-                >
+                <ScrollReveal direction={isEven ? "right" : "left"} className="w-full lg:w-1/2">
                   <h2 className="text-3xl md:text-4xl font-bold mb-4">{industry.name}</h2>
-                  <p className="text-muted-foreground leading-relaxed mb-8">
-                    {industry.description}
-                  </p>
+                  <p className="text-muted-foreground leading-relaxed mb-8">{industry.description}</p>
 
                   {/* Challenges */}
                   <div className="mb-8">
                     <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                      <AlertTriangle className="size-5 text-amber-500" />
-                      Industry Challenges
+                      <AlertTriangle className="size-5 text-amber-500" aria-hidden="true" />
+                      {m.challenges}
                     </h3>
                     <ul className="space-y-3">
-                      {industry.challenges.map((challenge, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-muted-foreground">
+                      {industry.challenges.map((challenge) => (
+                        <li key={challenge} className="flex items-start gap-3 text-muted-foreground">
                           <div className="size-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
                           <span>{challenge}</span>
                         </li>
@@ -118,13 +133,13 @@ export default function IndustriesPage() {
                   {/* Solutions */}
                   <div className="mb-8">
                     <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                      <CheckCircle className="size-5 text-primary" />
-                      Our Solutions
+                      <CheckCircle className="size-5 text-primary" aria-hidden="true" />
+                      {m.solutions}
                     </h3>
                     <ul className="space-y-3">
-                      {industry.solutions.map((solution, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-muted-foreground">
-                          <CheckCircle className="size-5 text-primary shrink-0 mt-0.5" />
+                      {industry.solutions.map((solution) => (
+                        <li key={solution} className="flex items-start gap-3 text-muted-foreground">
+                          <CheckCircle className="size-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                           <span>{solution}</span>
                         </li>
                       ))}
@@ -132,9 +147,9 @@ export default function IndustriesPage() {
                   </div>
 
                   <Button asChild className="glow-teal-sm group">
-                    <Link href="/contact">
-                      Discuss Your Needs
-                      <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+                    <Link href={contactHref}>
+                      {m.discussNeeds}
+                      <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:-scale-x-100" />
                     </Link>
                   </Button>
                 </ScrollReveal>
@@ -151,16 +166,14 @@ export default function IndustriesPage() {
 
         <div className="relative container mx-auto px-6 text-center">
           <ScrollReveal>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance">
-              Don&apos;t See Your Industry?
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance">{m.dontSeeTitle}</h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto text-pretty">
-              We serve many more sectors. Contact our experts to discuss your specific coding and marking requirements.
+              {m.dontSeeCopy}
             </p>
             <Button asChild size="lg" className="glow-teal group">
-              <Link href="/contact">
-                Contact Our Team
-                <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+              <Link href={contactHref}>
+                {m.contactTeam}
+                <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:-scale-x-100" />
               </Link>
             </Button>
           </ScrollReveal>

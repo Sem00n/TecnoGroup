@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
@@ -7,20 +6,24 @@ import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { heroSlides } from "@/lib/data"
+import { buildHeroSlides } from "@/lib/content"
 import { cn } from "@/lib/utils"
+import { useI18n } from "@/components/i18n/locale-provider"
 
 export function HeroCarousel() {
+  const { messages, href, dir } = useI18n()
+  const m = messages.hero
+  const heroSlides = buildHeroSlides(messages)
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-  }, [])
+  }, [heroSlides.length])
 
   const prevSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
-  }, [])
+  }, [heroSlides.length])
 
   useEffect(() => {
     if (!isAutoPlaying) return
@@ -31,9 +34,11 @@ export function HeroCarousel() {
 
   const slide = heroSlides[currentSlide]
 
+  const PreviousIcon = dir === "rtl" ? ChevronRight : ChevronLeft
+  const NextIcon = dir === "rtl" ? ChevronLeft : ChevronRight
+
   return (
     <section className="relative h-[90vh] min-h-[600px] max-h-[900px] overflow-hidden">
-
       {/* Background Images & Videos */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -85,15 +90,15 @@ export function HeroCarousel() {
             />
           ) : null}
 
-          {/* Overlay Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+          {/* Overlay Gradients: the horizontal scrim follows the reading direction */}
+          <div className="absolute inset-0 scrim-x" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         </motion.div>
       </AnimatePresence>
 
       {/* Video Panel (variant B) */}
       {slide.videoPanel ? (
-        <div className="absolute right-6 xl:right-12 top-1/2 -translate-y-1/2 hidden lg:block w-[40%] max-w-[560px] z-10">
+        <div className="absolute end-6 xl:end-12 top-1/2 -translate-y-1/2 hidden lg:block w-[40%] max-w-[560px] z-10">
           <div className="relative aspect-video rounded-2xl overflow-hidden ring-1 ring-white/20 shadow-2xl bg-black">
             <video
               key={slide.videoPanel}
@@ -166,14 +171,14 @@ export function HeroCarousel() {
                 className="flex flex-wrap items-center gap-4"
               >
                 <Button asChild size="lg" className="glow-teal group">
-                  <Link href={slide.cta.href}>
+                  <Link href={href(slide.cta.href)}>
                     {slide.cta.label}
-                    <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:-scale-x-100" />
                   </Link>
                 </Button>
 
                 <Button asChild variant="outline" size="lg">
-                  <Link href="/contact">Contact Sales</Link>
+                  <Link href={href("/contact")}>{messages.common.contactSales}</Link>
                 </Button>
               </motion.div>
             </motion.div>
@@ -182,15 +187,15 @@ export function HeroCarousel() {
       </div>
 
       {/* Navigation Arrows */}
-      <div className="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+      <div className="absolute end-6 top-1/2 -translate-y-1/2 flex flex-col gap-3">
         <button
           onClick={prevSlide}
           onMouseEnter={() => setIsAutoPlaying(false)}
           onMouseLeave={() => setIsAutoPlaying(true)}
           className="size-12 rounded-full glass flex items-center justify-center hover:bg-primary/20 transition-colors"
-          aria-label="Previous slide"
+          aria-label={m.previousSlide}
         >
-          <ChevronLeft className="size-6" />
+          <PreviousIcon className="size-6" aria-hidden="true" />
         </button>
 
         <button
@@ -198,17 +203,17 @@ export function HeroCarousel() {
           onMouseEnter={() => setIsAutoPlaying(false)}
           onMouseLeave={() => setIsAutoPlaying(true)}
           className="size-12 rounded-full glass flex items-center justify-center hover:bg-primary/20 transition-colors"
-          aria-label="Next slide"
+          aria-label={m.nextSlide}
         >
-          <ChevronRight className="size-6" />
+          <NextIcon className="size-6" aria-hidden="true" />
         </button>
       </div>
 
       {/* Slide Indicators */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3">
-        {heroSlides.map((_, index) => (
+        {heroSlides.map((item, index) => (
           <button
-            key={index}
+            key={item.id}
             onClick={() => setCurrentSlide(index)}
             className={cn(
               "h-2 rounded-full transition-all duration-300",
@@ -216,7 +221,8 @@ export function HeroCarousel() {
                 ? "w-12 bg-primary"
                 : "w-2 bg-white/30 hover:bg-white/50"
             )}
-            aria-label={`Go to slide ${index + 1}`}
+            aria-label={m.goToSlide.replace("{number}", String(index + 1))}
+            aria-current={index === currentSlide ? "true" : undefined}
           />
         ))}
       </div>
@@ -226,11 +232,11 @@ export function HeroCarousel() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
-        className="absolute bottom-8 left-6 flex items-center gap-3"
+        className="absolute bottom-8 start-6 flex items-center gap-3"
       >
         <div className="flex flex-col items-center">
           <span className="text-xs text-muted-foreground mb-2 [writing-mode:vertical-lr] rotate-180">
-            Scroll
+            {m.scroll}
           </span>
 
           <motion.div
@@ -240,7 +246,6 @@ export function HeroCarousel() {
           />
         </div>
       </motion.div>
-
     </section>
   )
 }

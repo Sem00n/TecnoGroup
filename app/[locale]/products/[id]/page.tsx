@@ -6,66 +6,66 @@ import { Navbar, Footer } from "@/components/layout"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard } from "@/components/animations"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, ChevronRight, Phone, Quote } from "lucide-react"
-import {
-  getProduct,
-  getProductCategoryLabel,
-  getProductHref,
-  getRelatedProducts,
-  products,
-} from "@/lib/products"
+import { getProduct, getRelatedProducts } from "@/lib/content"
+import { contactDetails } from "@/lib/data"
+import { getProductHref, productRecords } from "@/lib/products"
+import { getMessages } from "@/lib/i18n"
+import { isLocale, localePath, locales } from "@/lib/i18n/config"
+import { buildPageMetadata } from "@/lib/seo"
 
-const PHONE_NUMBER = "+201227438215"
-
-interface Props {
-  params: Promise<{ id: string }>
+interface PageProps {
+  params: Promise<{ locale: string; id: string }>
 }
 
 export function generateStaticParams() {
-  return products.map((product) => ({ id: product.slug }))
+  return locales.flatMap((locale) =>
+    productRecords.map((product) => ({ locale, id: product.slug }))
+  )
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params
-  const product = getProduct(id)
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale, id } = await params
+  if (!isLocale(locale)) return {}
+
+  const messages = getMessages(locale)
+  const product = getProduct(messages, id)
 
   if (!product) {
-    return { title: "Product Not Found" }
+    return { title: messages.productDetail.notFound }
   }
 
-  const categoryLabel = getProductCategoryLabel(product.category)
   const description =
     product.description ??
-    `${product.name} (${product.tag}) from Tecno Germany International, exclusive distributor of Koenig & Bauer Coding in Egypt. Part of our ${categoryLabel} range.`
+    messages.productDetail.metaSuffix
+      .replace("{name}", product.name)
+      .replace("{tag}", product.tag)
+      .replace("{category}", product.categoryLabel)
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: getProductHref(product.slug),
     title: product.name,
     description,
-    alternates: { canonical: getProductHref(product.slug) },
-    openGraph: {
-      title: product.name,
-      description,
-      url: getProductHref(product.slug),
-      images: [{ url: product.image, alt: product.name }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: product.name,
-      description,
-      images: [product.image],
-    },
-  }
+    image: product.image,
+    imageAlt: product.name,
+  })
 }
 
-export default async function ProductPage({ params }: Props) {
-  const { id } = await params
-  const product = getProduct(id)
+export default async function ProductPage({ params }: PageProps) {
+  const { locale, id } = await params
+  if (!isLocale(locale)) return null
+
+  const messages = getMessages(locale)
+  const m = messages.productDetail
+  const product = getProduct(messages, id)
 
   if (!product) {
     notFound()
   }
 
-  const categoryLabel = getProductCategoryLabel(product.category)
-  const relatedProducts = getRelatedProducts(product)
+  const relatedProducts = getRelatedProducts(messages, product)
+  const homeHref = localePath(locale, "/")
+  const contactHref = localePath(locale, "/contact")
 
   return (
     <main className="min-h-screen">
@@ -77,24 +77,27 @@ export default async function ProductPage({ params }: Props) {
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <li>
-                <Link href="/" className="hover:text-foreground transition-colors">
-                  Home
+                <Link href={homeHref} className="hover:text-foreground transition-colors">
+                  {messages.common.home}
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="size-3.5" />
+                <ChevronRight className="size-3.5 rtl:-scale-x-100" />
               </li>
               <li>
-                <Link href="/#products" className="hover:text-foreground transition-colors">
-                  Products
+                <Link
+                  href={`${homeHref}#products`}
+                  className="hover:text-foreground transition-colors"
+                >
+                  {m.breadcrumbProducts}
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="size-3.5" />
+                <ChevronRight className="size-3.5 rtl:-scale-x-100" />
               </li>
-              <li>{categoryLabel}</li>
+              <li>{product.categoryLabel}</li>
               <li aria-hidden="true">
-                <ChevronRight className="size-3.5" />
+                <ChevronRight className="size-3.5 rtl:-scale-x-100" />
               </li>
               <li aria-current="page" className="text-foreground">
                 {product.name}
@@ -128,12 +131,10 @@ export default async function ProductPage({ params }: Props) {
             <ScrollReveal direction="right">
               <div>
                 <span className="inline-flex items-center px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-full mb-6">
-                  {categoryLabel}
+                  {product.categoryLabel}
                 </span>
 
-                <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold mb-4">
-                  {product.name}
-                </h1>
+                <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold mb-4">{product.name}</h1>
                 <p className="text-xl text-primary font-medium mb-4">{product.tag}</p>
 
                 {product.description && (
@@ -145,16 +146,16 @@ export default async function ProductPage({ params }: Props) {
                 {/* CTAs */}
                 <div className="flex flex-wrap gap-3">
                   <Button asChild size="lg" className="glow-teal group">
-                    <Link href="/contact">
-                      <Quote className="size-4" />
-                      Request a Quote
-                      <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+                    <Link href={contactHref}>
+                      <Quote className="size-4" aria-hidden="true" />
+                      {m.requestQuote}
+                      <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:-scale-x-100" />
                     </Link>
                   </Button>
                   <Button asChild variant="outline" size="lg">
-                    <a href={`tel:${PHONE_NUMBER}`}>
-                      <Phone className="size-4" />
-                      Call {PHONE_NUMBER}
+                    <a href={`tel:${contactDetails.salesPhone}`}>
+                      <Phone className="size-4" aria-hidden="true" />
+                      <span dir="ltr">{m.call.replace("{phone}", contactDetails.salesPhone)}</span>
                     </a>
                   </Button>
                 </div>
@@ -169,16 +170,16 @@ export default async function ProductPage({ params }: Props) {
         <section className="relative py-24 bg-muted/20 border-t border-border">
           <div className="container mx-auto px-6">
             <ScrollReveal className="text-center mb-12">
-              <h2 className="text-2xl lg:text-3xl font-bold mb-4">Related Products</h2>
+              <h2 className="text-2xl lg:text-3xl font-bold mb-4">{m.relatedProducts}</h2>
               <p className="text-muted-foreground">
-                More from our {categoryLabel} range
+                {m.relatedSubtitle.replace("{category}", product.categoryLabel)}
               </p>
             </ScrollReveal>
 
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {relatedProducts.map((related) => (
                 <StaggerItem key={related.slug}>
-                  <Link href={getProductHref(related.slug)}>
+                  <Link href={localePath(locale, getProductHref(related.slug))}>
                     <GlowCard className="glass-card h-full group cursor-pointer">
                       <div className="relative aspect-[4/3] overflow-hidden rounded-t-lg bg-muted/20 flex items-center justify-center p-6">
                         <Image
@@ -214,22 +215,22 @@ export default async function ProductPage({ params }: Props) {
         <div className="relative container mx-auto px-6 text-center">
           <ScrollReveal>
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance">
-              Interested in the {product.name}?
+              {m.interestedIn.replace("{name}", product.name)}
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto text-pretty">
-              Contact our team for pricing, availability and a demonstration.
+              {m.ctaCopy}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="glow-teal group">
-                <Link href="/contact">
-                  Get a Quote
-                  <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+                <Link href={contactHref}>
+                  {m.getQuote}
+                  <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:-scale-x-100" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href={`tel:${PHONE_NUMBER}`}>
-                  <Phone className="size-4" />
-                  Speak to an Expert
+                <a href={`tel:${contactDetails.salesPhone}`}>
+                  <Phone className="size-4" aria-hidden="true" />
+                  {m.speakToExpert}
                 </a>
               </Button>
             </div>

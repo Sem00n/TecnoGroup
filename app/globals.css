@@ -144,3 +144,61 @@
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
 }
+/* ============================================
+   ARABIC & RTL
+   ============================================ */
+
+/* Arabic pages use one Arabic family; weight carries the hierarchy that the
+   Latin faces get from Oswald's condensed forms. */
+html[lang|="ar"],
+html[lang|="ar"] body {
+  font-family: var(--font-arabic), var(--font-sora), ui-sans-serif, sans-serif;
+}
+
+/* Letter-spacing breaks the joins between Arabic letters, so drop it wherever
+   the Latin design uses tracking. */
+[dir="rtl"] :where([class*="tracking-"]) {
+  letter-spacing: 0;
+}
+
+/* Arabic has no letter case; uppercasing would only distort the Latin brand
+   and model names that sit inside Arabic sentences. */
+[dir="rtl"] .uppercase {
+  text-transform: none;
+}
+
+/* Arabic script needs more leading than the Latin display styles set. */
+[dir="rtl"] h1,
+[dir="rtl"] h2 {
+  line-height: 1.45;
+}
+
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  line-height: 1.55;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] li,
+[dir="rtl"] dd {
+  line-height: 1.9;
+}
+
+/* Horizontal scrim that follows the reading direction. */
+.scrim-x {
+  background-image: linear-gradient(
+    to right,
+    var(--background) 0%,
+    color-mix(in oklab, var(--background) 80%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+[dir="rtl"] .scrim-x {
+  background-image: linear-gradient(
+    to left,
+    var(--background) 0%,
+    color-mix(in oklab, var(--background) 80%, transparent) 50%,
+    transparent 100%
+  );
+}

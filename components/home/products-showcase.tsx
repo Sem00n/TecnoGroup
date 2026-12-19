@@ -5,17 +5,22 @@ import { motion, AnimatePresence } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ScrollReveal } from "@/components/animations"
-import { productCategories, getProductHref } from "@/lib/products"
+import { buildProductCategories } from "@/lib/content"
+import { useI18n } from "@/components/i18n/locale-provider"
 
 export function ProductsShowcase() {
+  const { messages, href } = useI18n()
+  const m = messages.productsShowcase
+  const productCategories = buildProductCategories(messages)
+
   const [activeCat, setActiveCat] = useState(productCategories[0].id)
   const [activeProductIndex, setActiveProductIndex] = useState(0)
 
-  const category = productCategories.find((c) => c.id === activeCat)!
+  const category = productCategories.find((c) => c.id === activeCat) ?? productCategories[0]
   const product = category.products[activeProductIndex] ?? category.products[0]
 
   const handleCategoryChange = (id: string) => {
-    setActiveCat(id)
+    setActiveCat(id as typeof activeCat)
     setActiveProductIndex(0)
   }
 
@@ -31,24 +36,28 @@ export function ProductsShowcase() {
           <div className="flex items-center justify-center gap-3 mb-4">
             <div className="h-px w-12 bg-primary" />
             <span className="text-primary font-medium tracking-wider uppercase text-sm">
-              Products
+              {m.eyebrow}
             </span>
             <div className="h-px w-12 bg-primary" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
-            Explore Our Machines
-          </h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">{m.title}</h2>
         </ScrollReveal>
 
         <div className="glass-card p-6 md:p-10 grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-8">
           {/* Sidebar: Categories */}
-          <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
+          <div
+            role="tablist"
+            aria-label={m.categoryLabel}
+            className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0"
+          >
             {productCategories.map((cat) => (
               <button
                 key={cat.id}
+                role="tab"
+                aria-selected={activeCat === cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
                 className={cn(
-                  "relative shrink-0 text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors whitespace-nowrap lg:whitespace-normal",
+                  "relative shrink-0 text-start px-4 py-3 rounded-xl text-sm font-medium transition-colors whitespace-nowrap lg:whitespace-normal",
                   activeCat === cat.id
                     ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -74,7 +83,7 @@ export function ProductsShowcase() {
             <AnimatePresence mode="wait">
               <motion.a
                 key={`${activeCat}-${product.slug}`}
-                href={getProductHref(product.slug)}
+                href={href(`/products/${product.slug}`)}
                 initial={{ opacity: 0, scale: 0.9, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: -10 }}
@@ -106,19 +115,19 @@ export function ProductsShowcase() {
                   {product.name}
                 </h3>
                 <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors">
-                  View product
-                  <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+                  {m.viewProduct}
+                  <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:-scale-x-100" />
                 </span>
               </motion.a>
             </AnimatePresence>
 
             {/* Thumbnail filmstrip */}
             <div className="relative z-10 flex items-center gap-3 mt-10 overflow-x-auto max-w-full px-2">
-              {category.products.map((p, index) => (
+              {category.products.map((item, index) => (
                 <button
-                  key={`${activeCat}-${p.slug}`}
+                  key={`${activeCat}-${item.slug}`}
                   onClick={() => setActiveProductIndex(index)}
-                  aria-label={`Show ${p.name}`}
+                  aria-label={m.showProduct.replace("{name}", item.name)}
                   aria-pressed={index === activeProductIndex}
                   className={cn(
                     "relative shrink-0 size-16 md:size-20 rounded-2xl border flex items-center justify-center p-2 transition-all",
@@ -128,8 +137,8 @@ export function ProductsShowcase() {
                   )}
                 >
                   <img
-                    src={p.image}
-                    alt={p.name}
+                    src={item.image}
+                    alt={item.name}
                     className="max-h-full max-w-full object-contain"
                   />
                   {index === activeProductIndex && (

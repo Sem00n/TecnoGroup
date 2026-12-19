@@ -4,10 +4,11 @@ import { useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, ArrowRight, CheckCircle, Download, Phone } from "lucide-react"
+import { X, ArrowRight, CheckCircle, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import type { Technology } from "@/lib/data"
-import { categoryLabels } from "@/lib/data"
+import type { Technology } from "@/lib/content"
+import { contactDetails } from "@/lib/data"
+import { useI18n } from "@/components/i18n/locale-provider"
 
 interface ProductModalProps {
   product: Technology | null
@@ -16,6 +17,9 @@ interface ProductModalProps {
 }
 
 export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
+  const { messages, href } = useI18n()
+  const m = messages.technologyDetail
+
   // Lock body scroll when modal is open
   useEffect(() => {
     if (isOpen) {
@@ -60,32 +64,30 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full max-w-6xl max-h-[90vh] m-4 overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label={product.name}
           >
             <div className="glass-card overflow-hidden">
               {/* Close Button */}
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 z-10 size-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center hover:bg-background transition-colors"
-                aria-label="Close modal"
+                className="absolute top-4 end-4 z-10 size-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center hover:bg-background transition-colors"
+                aria-label={messages.nav.closeMenu}
               >
-                <X className="size-5" />
+                <X className="size-5" aria-hidden="true" />
               </button>
 
               <div className="flex flex-col lg:flex-row max-h-[90vh] overflow-y-auto lg:overflow-hidden">
                 {/* Left Side - Image */}
                 <div className="relative w-full lg:w-1/2 h-64 lg:h-auto lg:min-h-[600px] shrink-0">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-background/50" />
-                  
+                  <Image src={product.image} alt={product.name} fill className="object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-background/50 rtl:lg:bg-gradient-to-l" />
+
                   {/* Category Badge */}
-                  <div className="absolute top-4 left-4">
+                  <div className="absolute top-4 start-4">
                     <span className="px-3 py-1.5 text-sm font-medium bg-primary/90 text-primary-foreground rounded-full">
-                      {categoryLabels[product.category]}
+                      {product.categoryLabel}
                     </span>
                   </div>
                 </div>
@@ -107,12 +109,12 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                   <div className="mb-8">
                     <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                       <div className="size-2 rounded-full bg-primary" />
-                      Key Features
+                      {m.keyFeatures}
                     </h3>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {product.features.map((feature, index) => (
-                        <li key={index} className="flex items-start gap-2">
-                          <CheckCircle className="size-5 text-primary shrink-0 mt-0.5" />
+                      {product.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2">
+                          <CheckCircle className="size-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                           <span className="text-sm text-muted-foreground">{feature}</span>
                         </li>
                       ))}
@@ -123,12 +125,12 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                   <div className="mb-8">
                     <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                       <div className="size-2 rounded-full bg-primary" />
-                      Applications
+                      {m.applications}
                     </h3>
                     <div className="flex flex-wrap gap-2">
-                      {product.applications.map((app, index) => (
+                      {product.applications.map((app) => (
                         <span
-                          key={index}
+                          key={app}
                           className="px-3 py-1.5 text-sm bg-muted rounded-full text-muted-foreground"
                         >
                           {app}
@@ -141,18 +143,18 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                   <div className="mb-8">
                     <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                       <div className="size-2 rounded-full bg-primary" />
-                      Technical Specifications
+                      {m.specifications}
                     </h3>
                     <div className="grid grid-cols-2 gap-4">
-                      {Object.entries(product.specifications).map(([key, value]) => (
-                        value && (
-                          <div key={key} className="bg-muted/50 rounded-lg p-3">
-                            <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">
-                              {key.replace(/([A-Z])/g, " $1").trim()}
-                            </p>
-                            <p className="text-sm font-medium">{value}</p>
-                          </div>
-                        )
+                      {product.specifications.map((spec) => (
+                        <div key={spec.key} className="bg-muted/50 rounded-lg p-3">
+                          <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">
+                            {spec.label}
+                          </p>
+                          <p className="text-sm font-medium" dir="auto">
+                            {spec.value}
+                          </p>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -160,16 +162,15 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
                   {/* CTAs */}
                   <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border">
                     <Button asChild className="flex-1 glow-teal-sm group">
-                      <Link href="/contact">
-                        Request Quote
-                        <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+                      <Link href={href("/contact")}>
+                        {m.requestQuote}
+                        <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:-scale-x-100" />
                       </Link>
                     </Button>
-                  
-                
+
                     <Button variant="outline" size="icon" asChild>
-                      <a href="tel:+201277794876" aria-label="Call us">
-                        <Phone className="size-4" />
+                      <a href={`tel:${contactDetails.phones[0]}`} aria-label={messages.common.callUs}>
+                        <Phone className="size-4" aria-hidden="true" />
                       </a>
                     </Button>
                   </div>

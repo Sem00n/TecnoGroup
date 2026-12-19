@@ -3,46 +3,20 @@
 import { ScrollReveal } from "@/components/animations"
 import { Award, Shield, CheckCircle, ChevronLeft, ChevronRight, ImageOff } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-
-const certificates = [
-  {
-    title: "Authorized Distributor for Egypt",
-    description: "KBA-Metronic, January 2017",
-    image: "/images/certificates/2017.jpg",
-  },
-  {
-    title: "Only Authorized Distributor for Egypt",
-    description: "Koenig & Bauer, October 2021",
-    image: "/images/certificates/2021.jpg",
-  },
-  {
-    title: "Sole Distributor of Koenig & Bauer Coding",
-    description: "Egypt, valid for 2023 and 2024",
-    image: "/images/certificates/2023-2024.jpg",
-  },
-  {
-    title: "Sole Distributor of Koenig & Bauer Coding",
-    description: "Egypt, valid for 2026 and 2027",
-    image: "/images/certificates/2026-2027.jpg",
-  },
-  // Add more certificates here
-  // {
-  //   title: "Certificate Name",
-  //   description: "Certificate Description",
-  //   image: "/certificates/certificate-4.jpg",
-  // },
-]
+import { buildCertificates } from "@/lib/content"
+import { useI18n } from "@/components/i18n/locale-provider"
 
 interface CertificateImageProps {
   src: string
   alt: string
+  missingLabel: string
 }
 
 /**
  * Certificate image with a fallback card in the same 4:3 frame, so a missing
  * or broken file shows the expected path instead of an empty box.
  */
-export function CertificateImage({ src, alt }: CertificateImageProps) {
+export function CertificateImage({ src, alt, missingLabel }: CertificateImageProps) {
   const [hasError, setHasError] = useState(false)
   const imgRef = useRef<HTMLImageElement>(null)
 
@@ -59,10 +33,8 @@ export function CertificateImage({ src, alt }: CertificateImageProps) {
     return (
       <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center">
         <ImageOff className="size-7 text-muted-foreground" aria-hidden="true" />
-        <p className="text-sm font-semibold text-muted-foreground">
-          Certificate image missing
-        </p>
-        <p className="text-xs text-muted-foreground/80 break-all leading-relaxed">
+        <p className="text-sm font-semibold text-muted-foreground">{missingLabel}</p>
+        <p className="text-xs text-muted-foreground/80 break-all leading-relaxed" dir="ltr">
           {src}
         </p>
       </div>
@@ -88,142 +60,113 @@ export function CertificateImage({ src, alt }: CertificateImageProps) {
 }
 
 export function PartnerBadge() {
+  const { messages, dir } = useI18n()
+  const m = messages.partnerBadge
+  const certificates = buildCertificates(messages)
   const carouselRef = useRef<HTMLDivElement>(null)
 
-  const scrollCarousel = (direction: "left" | "right") => {
+  const scrollCarousel = (direction: "previous" | "next") => {
     if (!carouselRef.current) return
 
     const scrollAmount = 380
+    const forward = direction === "next"
+    const sign = dir === "rtl" ? -1 : 1
 
     carouselRef.current.scrollBy({
-      left: direction === "right" ? scrollAmount : -scrollAmount,
+      left: (forward ? scrollAmount : -scrollAmount) * sign,
       behavior: "smooth",
     })
   }
 
+  const PreviousIcon = dir === "rtl" ? ChevronRight : ChevronLeft
+  const NextIcon = dir === "rtl" ? ChevronLeft : ChevronRight
+
   return (
     <section className="relative py-20 border-y border-border bg-muted/20">
       <div className="container mx-auto px-6">
-
         {/* =========================
             Company Overview
         ========================== */}
         <ScrollReveal>
           <div className="max-w-4xl mx-auto text-center mb-16">
-
             <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase mb-3">
-              Who We Are
+              {m.whoWeAre}
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Tecno Germany International
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">{m.companyName}</h2>
 
-            <p className="text-muted-foreground text-base md:text-lg leading-8">
-              Tecno Germany International (TGI) is a leading supplier of
-              industrial marking and coding solutions, specializing in
-              Continuous Ink Jet (CIJ), Thermal Ink Jet (TIJ), Laser marking
-              systems, inks, and consumables.
-            </p>
+            <p className="text-muted-foreground text-base md:text-lg leading-8">{m.intro1}</p>
 
-            <p className="text-muted-foreground text-base md:text-lg leading-8 mt-4">
-              Established in 2004 with experience dating back to 1995, TGI
-              provides reliable and cost-effective marking solutions,
-              supported by experienced technical and after-sales teams across
-              multiple manufacturing industries.
-            </p>
-
+            <p className="text-muted-foreground text-base md:text-lg leading-8 mt-4">{m.intro2}</p>
           </div>
         </ScrollReveal>
-
 
         {/* =========================
             Company Highlights
         ========================== */}
         <ScrollReveal>
           <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
-
             {/* Distributor */}
             <div className="flex items-center gap-4">
               <div className="size-16 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Award className="size-8 text-primary" />
+                <Award className="size-8 text-primary" aria-hidden="true" />
               </div>
 
               <div>
-                <p className="text-sm text-muted-foreground">
-                  Exclusive Distributor Of
-                </p>
+                <p className="text-sm text-muted-foreground">{m.exclusiveDistributorOf}</p>
 
-                <p className="text-xl font-bold">
-                  Koenig & Bauer Coding
-                </p>
+                <p className="text-xl font-bold">{m.koenigBauerCoding}</p>
               </div>
             </div>
-
 
             {/* Divider */}
             <div className="hidden md:block h-12 w-px bg-border" />
 
-
             {/* Certifications Highlights */}
             <div className="flex items-center gap-8">
-
               <div className="flex items-center gap-2 text-muted-foreground">
-                <Shield className="size-5 text-primary" />
+                <Shield className="size-5 text-primary" aria-hidden="true" />
 
-                <span className="text-sm">
-                  ISO 9001 Certified
-                </span>
+                <span className="text-sm">{m.isoCertified}</span>
               </div>
 
               <div className="flex items-center gap-2 text-muted-foreground">
-                <CheckCircle className="size-5 text-primary" />
+                <CheckCircle className="size-5 text-primary" aria-hidden="true" />
 
-                <span className="text-sm">
-                  Authorized Service
-                </span>
+                <span className="text-sm">{m.authorizedService}</span>
               </div>
-
             </div>
-
           </div>
         </ScrollReveal>
-
 
         {/* =========================
             Certifications Carousel
         ========================== */}
         <ScrollReveal>
           <div className="mt-20 pt-16 border-t border-border">
-
             {/* Section Heading */}
             <div className="text-center mb-10">
-
               <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase mb-3">
-                Our Certifications
+                {m.certificationsEyebrow}
               </p>
 
-              <h3 className="text-3xl md:text-4xl font-bold">
-                Quality & Professional Standards
-              </h3>
-
+              <h3 className="text-3xl md:text-4xl font-bold">{m.certificationsTitle}</h3>
             </div>
-
 
             {/* Carousel Wrapper */}
             <div className="relative max-w-6xl mx-auto">
-
-              {/* Left Arrow */}
+              {/* Previous Arrow */}
               <button
                 type="button"
-                onClick={() => scrollCarousel("left")}
-                aria-label="Previous certificates"
+                onClick={() => scrollCarousel("previous")}
+                aria-label={m.previousCertificates}
                 className="
                   absolute
-                  left-0
+                  start-0
                   top-1/2
                   -translate-y-1/2
                   -translate-x-1/2
+                  rtl:translate-x-1/2
                   z-10
                   size-11
                   rounded-full
@@ -238,9 +181,8 @@ export function PartnerBadge() {
                   transition-colors
                 "
               >
-                <ChevronLeft className="size-5" />
+                <PreviousIcon className="size-5" aria-hidden="true" />
               </button>
-
 
               {/* Certificates */}
               <div
@@ -261,10 +203,9 @@ export function PartnerBadge() {
                   msOverflowStyle: "none",
                 }}
               >
-
-                {certificates.map((certificate, index) => (
+                {certificates.map((certificate) => (
                   <div
-                    key={index}
+                    key={certificate.id}
                     className="
                       group
                       flex-none
@@ -283,7 +224,6 @@ export function PartnerBadge() {
                       duration-300
                     "
                   >
-
                     {/* Certificate Image */}
                     <div
                       className="
@@ -298,41 +238,33 @@ export function PartnerBadge() {
                     >
                       <CertificateImage
                         src={certificate.image}
-                        alt={certificate.title}
+                        alt={certificate.alt}
+                        missingLabel={m.certificateMissing}
                       />
                     </div>
 
-
                     {/* Certificate Info */}
                     <div className="pt-5 text-center">
+                      <h4 className="font-semibold text-lg">{certificate.title}</h4>
 
-                      <h4 className="font-semibold text-lg">
-                        {certificate.title}
-                      </h4>
-
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {certificate.description}
-                      </p>
-
+                      <p className="text-sm text-muted-foreground mt-1">{certificate.description}</p>
                     </div>
-
                   </div>
                 ))}
-
               </div>
 
-
-              {/* Right Arrow */}
+              {/* Next Arrow */}
               <button
                 type="button"
-                onClick={() => scrollCarousel("right")}
-                aria-label="Next certificates"
+                onClick={() => scrollCarousel("next")}
+                aria-label={m.nextCertificates}
                 className="
                   absolute
-                  right-0
+                  end-0
                   top-1/2
                   -translate-y-1/2
                   translate-x-1/2
+                  rtl:-translate-x-1/2
                   z-10
                   size-11
                   rounded-full
@@ -347,20 +279,16 @@ export function PartnerBadge() {
                   transition-colors
                 "
               >
-                <ChevronRight className="size-5" />
+                <NextIcon className="size-5" aria-hidden="true" />
               </button>
-
             </div>
-
 
             {/* Mobile Hint */}
             <p className="text-center text-xs text-muted-foreground mt-5 md:hidden">
-              Swipe to view more certificates
+              {m.swipeHint}
             </p>
-
           </div>
         </ScrollReveal>
-
       </div>
     </section>
   )
