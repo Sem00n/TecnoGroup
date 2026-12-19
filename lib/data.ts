@@ -194,19 +194,20 @@ export interface HeroSlideRecord {
 export const heroSlideRecords: HeroSlideRecord[] = [
   {
     id: "1",
-    image: "/images/hero/herro.jpg",
+    image: "/images/hero/herro.webp",
     ctaHref: "/technologies",
   },
   {
     id: "2",
-    image: "/images/hero/hero-line-poster.jpg",
+    image: "/images/hero/hero-line-poster.webp",
     video: "/videos/hero/hero-line.mp4",
     videoDarkScrim: true,
     ctaHref: "/technologies",
   },
   {
     id: "3",
-    video: "/images/hero/technician-maintenance.mp4",
+    image: "/images/hero/technician-poster.webp",
+    video: "/videos/hero/technician-maintenance.mp4",
     ctaHref: "/services",
   },
 ]

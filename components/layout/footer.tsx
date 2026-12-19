@@ -138,7 +138,6 @@ export function Footer() {
                   width={120}
                   height={50}
                   className="h-12 w-auto"
-                  priority
                 />
 
                 <div className="flex flex-col">
