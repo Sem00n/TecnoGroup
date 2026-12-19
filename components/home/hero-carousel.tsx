@@ -10,7 +10,7 @@ import { heroSlides } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
 const SLIDE_DURATION = 8000
-const CROSSFADE_MS = 700
+const CROSSFADE_MS = 450
 
 export function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0)
