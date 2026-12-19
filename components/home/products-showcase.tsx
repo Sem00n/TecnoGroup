@@ -93,6 +93,8 @@ export function ProductsShowcase() {
                     className="absolute inset-0 rounded-full border border-dashed border-primary/30"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={product.image}
                     alt={product.name}
                     className="relative max-h-full max-w-full object-contain drop-shadow-2xl transition-transform group-hover:scale-105"
@@ -128,6 +130,8 @@ export function ProductsShowcase() {
                   )}
                 >
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={p.image}
                     alt={p.name}
                     className="max-h-full max-w-full object-contain"

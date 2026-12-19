@@ -74,6 +74,8 @@ export function CertificateImage({ src, alt }: CertificateImageProps) {
       ref={imgRef}
       src={src}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       onError={() => setHasError(true)}
       className="
         w-full
