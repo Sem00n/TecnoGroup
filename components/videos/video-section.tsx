@@ -77,7 +77,6 @@ export function VideoSection() {
 
   return (
     <section id="in-action" className="relative py-24 bg-muted/20 overflow-hidden">
-      <div className="absolute inset-0 grid-pattern opacity-30" />
 
       <div className="relative container mx-auto px-6">
         <ScrollReveal className="text-center mb-12">
