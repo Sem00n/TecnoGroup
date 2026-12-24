@@ -14,14 +14,17 @@ const PLAY_THRESHOLD = 0.45
 interface DemoVideoCardProps {
   video: DemoVideo
   className?: string
+  /** False while another card in the slider is the active one. */
+  active?: boolean
 }
 
-export function DemoVideoCard({ video, className }: DemoVideoCardProps) {
+export function DemoVideoCard({ video, className, active = true }: DemoVideoCardProps) {
   const frameRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   // Nothing but the poster is fetched until the card is near the viewport.
   const [shouldLoad, setShouldLoad] = useState(false)
+  const [inView, setInView] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const [videoFailed, setVideoFailed] = useState(false)
   const [posterFailed, setPosterFailed] = useState(false)
@@ -48,37 +51,43 @@ export function DemoVideoCard({ video, className }: DemoVideoCardProps) {
     return () => observer.disconnect()
   }, [shouldLoad])
 
-  // Play the muted loop while the card is on screen, pause it when it leaves.
-  // Reduced-motion visitors get the poster and press play themselves.
+  // Track whether the card is on screen at all.
   useEffect(() => {
     const node = frameRef.current
-    const element = videoRef.current
-    if (!node || !element || videoFailed) return
-    if (typeof IntersectionObserver === "undefined") return
-
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
-    if (reduceMotion) return
+    if (!node) return
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true)
+      return
+    }
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.some((entry) => entry.isIntersecting)
-        if (visible) {
-          // Muted is set on the element itself as well as in the markup: the
-          // clip must never start with sound.
-          element.muted = true
-          element.play().catch(() => {
-            /* autoplay refused - the poster stays, the button still works */
-          })
-        } else {
-          element.pause()
-        }
-      },
+      (entries) => setInView(entries.some((entry) => entry.isIntersecting)),
       { threshold: PLAY_THRESHOLD }
     )
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [shouldLoad, videoFailed])
+  }, [])
+
+  // The clip runs muted, looped, and only while this card is both on screen and
+  // the active one. Reduced-motion visitors get the poster and press play.
+  useEffect(() => {
+    const element = videoRef.current
+    if (!element) return
+
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
+
+    if (shouldLoad && inView && active && !reduceMotion && !videoFailed) {
+      // Muted is set on the element itself as well as in the markup: the clip
+      // must never start with sound.
+      element.muted = true
+      element.play().catch(() => {
+        /* autoplay refused - the poster stays, the button still works */
+      })
+    } else {
+      element.pause()
+    }
+  }, [shouldLoad, inView, active, videoFailed])
 
   const toggle = useCallback(() => {
     const element = videoRef.current
@@ -109,7 +118,7 @@ export function DemoVideoCard({ video, className }: DemoVideoCardProps) {
               alt=""
               aria-hidden="true"
               fill
-              sizes="(min-width: 768px) 45vw, 100vw"
+              sizes="(min-width: 768px) 45vw, 86vw"
               className="scale-110 object-cover opacity-70 blur-xl"
               onError={() => setPosterFailed(true)}
             />
@@ -117,7 +126,7 @@ export function DemoVideoCard({ video, className }: DemoVideoCardProps) {
               src={video.poster}
               alt=""
               fill
-              sizes="(min-width: 768px) 45vw, 100vw"
+              sizes="(min-width: 768px) 45vw, 86vw"
               className="object-contain"
               onError={() => setPosterFailed(true)}
             />
