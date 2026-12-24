@@ -51,7 +51,7 @@ export const products: Product[] = [
     tag: "Compact & Reliable",
     // Source: alphaJET mondo technical data sheet (KBA-Metronic / Koenig & Bauer Coding)
     description:
-      "Compact continuous-inkjet printer with up to 5 print lines at 32 pixels, an 8.4\" touchscreen, one-litre ink and solvent bottles and integrated solvent recovery.",
+      "Compact continuous-inkjet printer: 5 print lines at 32 pixels, 8.4\" touchscreen, solvent recovery.",
     image: "/images/products/mondo.webp",
     category: "continuous-inkjet",
     specs: [
@@ -127,7 +127,7 @@ export const products: Product[] = [
     tag: "Advanced Touch Control",
     // Source: alphaJET into technical data sheet (KBA-Metronic / Koenig & Bauer Coding)
     description:
-      "Continuous-inkjet printer for pigmented and dye-based inks. Up to 5 print lines, up to 460 m/min, one-litre ink and solvent bottles, integrated solvent recovery and no compressed air required.",
+      "Continuous-inkjet printer for pigmented and dye-based inks, up to 5 lines at 460 m/min.",
     image: "/images/products/into0.png",
     category: "continuous-inkjet",
     specs: [
@@ -204,7 +204,7 @@ export const products: Product[] = [
     tag: "High Performance",
     // Source: alphaJET 5 X-FP data sheet (Koenig & Bauer Coding)
     description:
-      "Continuous-inkjet printer with a 55 µm nozzle and up to 48 dots of print height, up to 950 m/min, RE-SOLVE Ultra solvent recovery and a 10.4\" touchscreen that works through gloves.",
+      "Continuous-inkjet printer with a 55 µm nozzle, 48 dots of print height and up to 950 m/min.",
     image: "/images/products/AJ5.webp",
     category: "continuous-inkjet",
     specs: [
@@ -292,7 +292,7 @@ export const products: Product[] = [
     tag: "Entry Level",
     // Source: product overview 2026, laser table (Koenig & Bauer Coding)
     description:
-      "UV laser marking system in 5 W and 15 W versions, for permanent, smudge-proof marking at coding speeds up to 250 m/min.",
+      "UV laser marking system in 5 W and 15 W versions, at up to 250 m/min.",
     image: "/images/products/spa2_d_uv.webp",
     category: "laser-systems",
   },
@@ -302,7 +302,7 @@ export const products: Product[] = [
     tag: "Versatile Power",
     // Source: product overview 2026, laser table (Koenig & Bauer Coding)
     description:
-      "CO2 laser marking system in 10, 30 and 80 W versions, with a 90 or 0 degree beam path and coding speeds up to 250 m/min.",
+      "CO2 laser marking system in 10, 30 and 80 W versions, at up to 250 m/min.",
     image: "/images/products/spa2c.webp",
     category: "laser-systems",
   },
@@ -312,7 +312,7 @@ export const products: Product[] = [
     tag: "Precision Marking",
     // Source: product overview 2026, laser table (Koenig & Bauer Coding)
     description:
-      "YAG laser marking system in 6 W and 20 W versions, with a 90 or 0 degree beam path and coding speeds up to 250 m/min.",
+      "YAG laser marking system in 6 W and 20 W versions, at up to 250 m/min.",
     image: "/images/products/spa2d.webp",
     category: "laser-systems",
   },
@@ -331,7 +331,7 @@ export const products: Product[] = [
     tag: "Fine Marking",
     // Source: product overview 2026, betaJET table (Koenig & Bauer Coding)
     description:
-      "High-resolution piezo drop-on-demand inkjet printer. 72 mm print height, up to 250 m/min, 1440 dpi horizontal resolution, with 3 greyscales on the GS05 and 7 on the GS10.",
+      "High-resolution piezo printer: 72 mm print height, 250 m/min, 1440 dpi.",
     image: "/images/products/betajet-hrx.webp",
     category: "dod-inkjet",
   },
@@ -341,7 +341,7 @@ export const products: Product[] = [
     tag: "Mid Power",
     // Source: product overview 2026, betaJET table (Koenig & Bauer Coding)
     description:
-      "Piezo drop-on-demand inkjet printer with a 72 mm print height, up to 110 m/min and 180 dpi, operated from a 7\" or 10\" touch display.",
+      "Piezo drop-on-demand printer: 72 mm print height, 110 m/min, 180 dpi.",
     image: "/images/products/betajet-mrx.webp",
     category: "dod-inkjet",
   },
@@ -353,7 +353,7 @@ export const products: Product[] = [
     tag: "Flexible Film Printing",
     // Source: product overview 2026, thermal-transfer table (Koenig & Bauer Coding)
     description:
-      "Thermal-transfer printer with multi-web printing, for coding several small products at once or large-surface prints such as ingredient lists, in 53, 107 and 128 mm widths.",
+      "Thermal-transfer printer for multi-web printing of small products or large surfaces.",
     image: "/images/products/ttml.webp",
     category: "thermal-transfer",
   },
@@ -363,7 +363,7 @@ export const products: Product[] = [
     tag: "High Resolution",
     // Source: product overview 2026, thermal-transfer table (Koenig & Bauer Coding)
     description:
-      "Thermal-transfer printer built for installation inside labelling and packaging machines. Print widths of 53, 107 and 128 mm, intermittent and continuous printing, exchange cassettes for quick foil changes.",
+      "Thermal-transfer printer that sits inside labelling machines, with exchange cassettes.",
     image: "/images/products/ttprint-inline.webp",
     category: "thermal-transfer",
   },
@@ -373,7 +373,7 @@ export const products: Product[] = [
     tag: "High Speed Lines",
     // Source: product overview 2026, thermal-transfer table (Koenig & Bauer Coding)
     description:
-      "Compact thermal-transfer printer for intermittent printing, with a 53 x 40 mm print surface and speeds from 50 to 400 mm/s.",
+      "Compact thermal-transfer printer with a 53 x 40 mm print surface, 50 to 400 mm/s.",
     image: "/images/products/ttprint-xs.webp",
     category: "thermal-transfer",
   },
@@ -385,7 +385,7 @@ export const products: Product[] = [
     tag: "Robust & Simple",
     // Source: product overview 2026, 4PL applicators (Koenig & Bauer Coding)
     description:
-      "Print-and-apply labeller that lays the label down in a linear movement, with a brush or roller pressing it onto the product, including curves and slight slopes.",
+      "Print-and-apply labeller that lays the label down in a linear movement, brush or roller.",
     image: "/images/products/4PL swipe.webp",
     category: "print-apply",
   },
@@ -395,7 +395,7 @@ export const products: Product[] = [
     tag: "Heavy Duty",
     // Source: product overview 2026, 4PL applicators (Koenig & Bauer Coding)
     description:
-      "Print-and-apply labeller that labels a product from one side, stationary or in motion. The all-electric E-Tamp version needs no compressed air.",
+      "Print-and-apply labeller for one side of a product; E-Tamp needs no compressed air.",
     image: "/images/products/4PL tamp.webp",
     category: "print-apply",
   },
@@ -405,7 +405,7 @@ export const products: Product[] = [
     tag: "Multi-Line Coding",
     // Source: product overview 2026, 4PL applicators (Koenig & Bauer Coding)
     description:
-      "Print-and-apply system for pallet labelling, applying labels from the front and from the side.",
+      "Print-and-apply system for pallet labelling, from the front and the side.",
     image: "/images/products/4plpallet.webp",
     category: "print-apply",
   },
@@ -417,7 +417,7 @@ export const products: Product[] = [
     tag: "Space Saving",
     // Source: product overview 2026, hpdSYSTEM table (Koenig & Bauer Coding)
     description:
-      "Hot-foil printing mechanism with a 50 x 80 mm print surface that reaches the edge of the product, operated from a side button.",
+      "Hot-foil printing mechanism with a 50 x 80 mm print surface that reaches the product edge.",
     image: "/images/products/hpdsystem-magno.webp",
     category: "hot-foil",
   },
@@ -427,7 +427,7 @@ export const products: Product[] = [
     tag: "Modular Design",
     // Source: product overview 2026, hpdSYSTEM (Koenig & Bauer Coding)
     description:
-      "Hot-foil unit with a patented swivel print head for up to 8 characters, developed for marking tyres.",
+      "Hot-foil unit with a swivel print head for up to 8 characters, for tyres.",
     image: "/images/products/hpdsystem-moto.webp",
     category: "hot-foil",
   },
@@ -437,7 +437,7 @@ export const products: Product[] = [
     tag: "High Definition",
     // Source: product overview 2026, hpdSYSTEM (Koenig & Bauer Coding)
     description:
-      "Hot-foil unit with a rotating print head for up to 8 characters, developed for marking tyres.",
+      "Hot-foil unit with a rotating print head for up to 8 characters, for tyres.",
     image: "/images/products/hpdsystem-tr.webp",
     category: "hot-foil",
   },
@@ -447,7 +447,7 @@ export const products: Product[] = [
     tag: "OEM Integration",
     // Source: product overview 2026, hpdSYSTEM table (Koenig & Bauer Coding)
     description:
-      "Hot-foil cassette device with quick cycle times, up to 1,000 prints per minute, and foil cassettes that can be fitted outside the printing mechanism.",
+      "Hot-foil cassette device with up to 1,000 prints per minute and quick cycle times.",
     image: "/images/products/hpdsystem-vario.webp",
     category: "hot-foil",
   },
