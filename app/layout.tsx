@@ -29,7 +29,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tgi-coding.com"
 const siteName = "Tecno Germany International"
 
 const siteDescription =
-  "Tecno Germany International is the exclusive distributor of Koenig & Bauer Coding in Egypt, supplying continuous inkjet, laser, thermal inkjet and print & apply systems, inks and consumables to manufacturers since 2004."
+  "Tecno Germany International is the exclusive distributor of Koenig & Bauer Coding in Egypt, supplying continuous inkjet, laser, thermal transfer overprint and print & apply systems, inks and consumables to manufacturers since 2004."
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

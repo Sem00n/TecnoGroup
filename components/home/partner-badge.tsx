@@ -124,7 +124,7 @@ export function PartnerBadge() {
             <p className="text-muted-foreground text-base md:text-lg leading-8">
               Tecno Germany International (TGI) is a leading supplier of
               industrial marking and coding solutions, specializing in
-              Continuous Ink Jet (CIJ), Thermal Ink Jet (TIJ), Laser marking
+              Continuous Ink Jet (CIJ), Thermal Transfer Overprint (TTO), Laser marking
               systems, inks, and consumables.
             </p>
 

@@ -130,44 +130,42 @@ export const technologies: Technology[] = [
     image: "/images/technologies/DoD.jpg",
   },
 
-  // THERMAL INKJET
+  // THERMAL TRANSFER OVERPRINT (TTO)
   {
-    id: "tij-400",
-    name: "Thermal Transfer Printer – ttPRINT",
-    shortName: "TIJ-400",
+    id: "tto-ttprint",
+    name: "Thermal Transfer Overprint (TTO)",
+    shortName: "ttPRINT",
     category: "thermal",
-    tagline: "High-resolution printing for flexible packaging",
+    tagline: "High-resolution coding on flexible packaging",
     description:
-      "ttPRINT thermal transfer printers provide high-resolution, durable printing on flexible packaging materials such as pouches, tray seals, films, folding cartons, and labels. They are suitable for printing text, logos, 1D and 2D barcodes, QR codes, serial numbers, batch codes, and date markings.",
+      "ttPRINT thermal transfer printers print high-resolution, durable codes straight onto flexible packaging: films, pouches, tray seals, folding cartons and labels. A heated print head transfers pigment from a ribbon onto the packaging, so batch numbers, dates, serial numbers and 1D and 2D barcodes stay sharp and abrasion-resistant at line speed.",
     features: [
-      "Up to 300 dpi resolution",
-      "High-resolution printing",
-      "Suitable for flexible packaging",
-      "Durable and abrasion-resistant marking",
-      "1D and 2D barcode printing",
-      "Automatic ribbon save function",
-      "Easy integration into production lines",
-      "Available in custom configurations up to 1,000 mm width",
-
+      "300 dpi (12 dots/mm) print resolution",
+      "Prints on films, pouches, tray seals, labels and folding cartons",
+      "Text, logos, 1D and 2D barcodes and QR codes",
+      "Abrasion- and heat-resistant print",
+      "Automatic ribbon save with exchangeable cassette",
+      "Print widths 53.3 / 106.6 / 128 mm, custom widths up to 1,000 mm",
+      "Standardised mounts for existing production lines",
+      "Label software support (Labelstar Office, NiceLabel, Codesoft)",
     ],
     applications: [
       "Flexible packaging",
-      "Pouches",
-      "Tray seals",
+      "Pouches and tray seals",
       "Folding cartons",
+      "Labels",
       "Pharmaceutical packaging",
       "FMCG packaging",
-
     ],
     specifications: {
-      printSpeed: " Up to 450 mm/s",
-      resolution: "Up to 300 dpi",
-      printHeight: "53.3 mm / 106.6 mm / 128 mm",
-      connectivity: "USB, Ethernet",
-      inkTypes: "Water-based, Solvent, UV",
-      codeTypes: "Barcodes, QR codes, Graphics, Text",
+      printSpeed: "Up to 450 mm/s",
+      resolution: "300 dpi",
+      printWidth: "53.3 / 106.6 / 128 mm",
+      printArea: "Up to 128 x 3,000 mm",
+      ribbon: "Automatic ribbon save",
+      codeTypes: "1D / 2D codes, QR, text",
     },
-    image: "/images/technologies/Thermal.webp",
+    image: "/images/technologies/thermal-transfer.webp",
   },
 
   // PRINT & APPLY
@@ -270,7 +268,7 @@ export const industries: Industry[] = [
     ],
     solutions: [
       "Serialization-ready coding systems",
-      "High-resolution thermal inkjet",
+      "High-resolution thermal transfer",
       "Stainless steel laser markers",
       "Vision verification integration",
     ],
@@ -552,7 +550,7 @@ export const navigation = {
   technologies: [
     { name: "Continuous Inkjet", href: "/technologies?category=inkjet" },
     { name: "Laser Coding", href: "/technologies?category=laser" },
-    { name: "Thermal Inkjet", href: "/technologies?category=thermal" },
+    { name: "Thermal Transfer Overprint (TTO)", href: "/technologies?category=thermal" },
     { name: "Print & Apply", href: "/technologies?category=print-apply" },
     { name: "Hot Foil", href: "/technologies?category=vision" },
   ],
@@ -623,7 +621,7 @@ export const heroSlides: HeroSlide[] = [
 export const categoryLabels: Record<Technology["category"], string> = {
   inkjet: "Continuous Inkjet",
   laser: "Laser Coding",
-  thermal: "Thermal Inkjet",
+  thermal: "Thermal Transfer (TTO)",
   "print-apply": "Print & Apply",
   vision: "Hot Foil",
 }
