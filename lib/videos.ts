@@ -14,14 +14,14 @@ export interface DemoVideo {
   id: string
   /** Card heading. */
   title: string
-  /** Industry label shown on the card. */
-  industry: string
+  /** Industry label shown on the card. Leave out when the footage does not show it. */
+  industry?: string
   /** Optional: matches an id in `industries`, so the clip also appears on that industry section. */
   industryId?: string
   /** Optional: matches an id in `technologies`, so the clip also appears on that product page. */
   technologyId?: string
-  /** Machine shown under the title. */
-  machine: string
+  /** Machine shown under the title. Leave out when it cannot be read off the footage. */
+  machine?: string
   /** Poster image, shown before the clip loads and whenever it cannot. */
   poster: string
   /** The clip itself. Keep it under 1 MB. */
@@ -32,50 +32,50 @@ export interface DemoVideo {
 
 export const demoVideos: DemoVideo[] = [
   {
-    id: "placeholder-01",
-    title: "Placeholder clip 01",
+    id: "glass-bottle-line",
+    title: "Glass bottle line",
     industry: "Food & Beverage",
     industryId: "food-beverage",
     technologyId: "alpha-jet",
-    machine: "Machine to be confirmed",
-    poster: "/images/videos/placeholder-01.webp",
-    video: "/videos/demo/placeholder-01.mp4",
-    caption: "Placeholder clip - replace with the final footage.",
+    machine: "alphaJET",
+    poster: "/images/videos/glass-bottle-line.webp",
+    video: "/videos/demo/glass-bottle-line.mp4",
+    caption: "Date and time printed on a 240 ml glass bottle.",
   },
   {
-    id: "placeholder-02",
-    title: "Placeholder clip 02",
-    industry: "Pharmaceutical & Healthcare",
-    industryId: "pharmaceutical",
-    machine: "Machine to be confirmed",
-    poster: "/images/videos/placeholder-02.webp",
-    video: "/videos/demo/placeholder-02.mp4",
-    caption: "Placeholder clip - replace with the final footage.",
+    id: "flow-wrapper-line",
+    title: "Flow-wrapper line",
+    industry: "Food & Beverage",
+    industryId: "food-beverage",
+    technologyId: "alpha-jet",
+    machine: "alphaJET",
+    poster: "/images/videos/flow-wrapper-line.webp",
+    video: "/videos/demo/flow-wrapper-line.mp4",
+    caption: "Code printed across a flow-wrapped bar.",
   },
   {
-    id: "placeholder-03",
-    title: "Placeholder clip 03",
-    industry: "Cosmetics & Personal Care",
-    industryId: "cosmetics",
-    machine: "Machine to be confirmed",
-    poster: "/images/videos/placeholder-03.webp",
-    video: "/videos/demo/placeholder-03.mp4",
-    caption: "Placeholder clip - replace with the final footage.",
+    id: "water-bottle-line",
+    title: "Water bottle line",
+    industry: "Food & Beverage",
+    industryId: "food-beverage",
+    technologyId: "alpha-jet",
+    machine: "alphaJET",
+    poster: "/images/videos/water-bottle-line.webp",
+    video: "/videos/demo/water-bottle-line.mp4",
+    caption: "Bottles passing the print head on the conveyor.",
   },
   {
-    id: "placeholder-04",
-    title: "Placeholder clip 04",
-    industry: "Automotive & Parts",
-    industryId: "automotive",
-    machine: "Machine to be confirmed",
-    poster: "/images/videos/placeholder-04.webp",
-    video: "/videos/demo/placeholder-04.mp4",
-    caption: "Placeholder clip - replace with the final footage.",
+    id: "print-head-bottle-line",
+    title: "Print head on a bottle line",
+    poster: "/images/videos/print-head-bottle-line.webp",
+    video: "/videos/demo/print-head-bottle-line.mp4",
+    caption: "Print head over a line of green bottles.",
   },
 ]
 
 export function captionFor(video: DemoVideo): string {
-  return video.caption ?? `${video.machine} - ${video.industry}`
+  if (video.caption) return video.caption
+  return [video.machine, video.industry].filter(Boolean).join(" - ")
 }
 
 /** Clips tagged for an industry section (`industries[].id`). */

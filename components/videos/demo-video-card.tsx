@@ -100,16 +100,28 @@ export function DemoVideoCard({ video, className }: DemoVideoCardProps) {
         ref={frameRef}
         className="relative aspect-video overflow-hidden bg-muted"
       >
-        {/* Poster: the fallback that is always there */}
+        {/* Poster: the fallback that is always there. A blurred copy fills the
+            frame so portrait phone clips are shown whole instead of cropped. */}
         {!posterFailed ? (
-          <Image
-            src={video.poster}
-            alt=""
-            fill
-            sizes="(min-width: 768px) 45vw, 100vw"
-            className="object-cover"
-            onError={() => setPosterFailed(true)}
-          />
+          <>
+            <Image
+              src={video.poster}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="scale-110 object-cover opacity-70 blur-xl"
+              onError={() => setPosterFailed(true)}
+            />
+            <Image
+              src={video.poster}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="object-contain"
+              onError={() => setPosterFailed(true)}
+            />
+          </>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-muted">
             <Film className="size-8 text-muted-foreground/60" />
@@ -134,7 +146,7 @@ export function DemoVideoCard({ video, className }: DemoVideoCardProps) {
               setIsPlaying(false)
             }}
             className={cn(
-              "absolute inset-0 size-full object-cover transition-opacity duration-500",
+              "absolute inset-0 size-full object-contain transition-opacity duration-500",
               isPlaying ? "opacity-100" : "opacity-0"
             )}
           />
@@ -143,15 +155,17 @@ export function DemoVideoCard({ video, className }: DemoVideoCardProps) {
         {/* Scrim keeps the title readable over any poster */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/30" />
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-start p-4">
-          <span className="rounded-full bg-black/50 px-3 py-1 text-xs font-medium tracking-wide text-white backdrop-blur-sm">
-            {video.industry}
-          </span>
-        </div>
+        {video.industry ? (
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-start p-4">
+            <span className="rounded-full bg-black/50 px-3 py-1 text-xs font-medium tracking-wide text-white backdrop-blur-sm">
+              {video.industry}
+            </span>
+          </div>
+        ) : null}
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
           <h3 className="text-lg font-semibold text-white">{video.title}</h3>
-          <p className="text-xs text-white/75">{video.machine}</p>
+          {video.machine ? <p className="text-xs text-white/75">{video.machine}</p> : null}
         </div>
 
         {videoFailed ? (
