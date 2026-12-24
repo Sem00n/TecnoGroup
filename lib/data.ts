@@ -541,18 +541,19 @@ export const testimonials: Testimonial[] = [
 export const navigation = {
   main: [
     { name: "Home", href: "/" },
-    { name: "Technologies", href: "/technologies" },
+    { name: "Technologies", href: "/products" },
     { name: "Industries", href: "/industries" },
     { name: "Services", href: "/services" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ],
   technologies: [
-    { name: "Continuous Inkjet", href: "/technologies?category=inkjet" },
-    { name: "Laser Coding", href: "/technologies?category=laser" },
-    { name: "Thermal Transfer Overprint (TTO)", href: "/technologies?category=thermal" },
-    { name: "Print & Apply", href: "/technologies?category=print-apply" },
-    { name: "Hot Foil", href: "/technologies?category=vision" },
+    { name: "Continuous Inkjet", href: "/products#continuous-inkjet" },
+    { name: "Laser Coding", href: "/products#laser-systems" },
+    { name: "DOD Inkjet", href: "/products#dod-inkjet" },
+    { name: "Thermal Transfer Overprint (TTO)", href: "/products#thermal-transfer" },
+    { name: "Print & Apply", href: "/products#print-apply" },
+    { name: "Hot Foil", href: "/products#hot-foil" },
   ],
   company: [
     { name: "About Us", href: "/about" },

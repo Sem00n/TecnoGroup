@@ -4,16 +4,29 @@
 export interface ProductCategory {
   id: string
   label: string
+  /** Id of the matching entry in lib/data.ts `technologies`, used for the
+   *  "technology overview" link on the machines page and the machine breadcrumb. */
+  technologyId?: string
 }
 
 export const productCategoryList: ProductCategory[] = [
-  { id: "continuous-inkjet", label: "Continuous-Inkjet Systems" },
-  { id: "laser-systems", label: "Laser Systems" },
-  { id: "dod-inkjet", label: "DOD-Inkjet Systems" },
-  { id: "thermal-transfer", label: "Thermal-Transfer Systems" },
-  { id: "print-apply", label: "Print & Apply Systems" },
-  { id: "hot-foil", label: "Hot-Foil Systems" },
+  { id: "continuous-inkjet", label: "Continuous-Inkjet Systems", technologyId: "alpha-jet" },
+  { id: "laser-systems", label: "Laser Systems", technologyId: "laser-co2" },
+  { id: "dod-inkjet", label: "DOD-Inkjet Systems", technologyId: "DOD-Inkjet Systems" },
+  { id: "thermal-transfer", label: "Thermal-Transfer Systems", technologyId: "tto-ttprint" },
+  { id: "print-apply", label: "Print & Apply Systems", technologyId: "print-apply-2000" },
+  { id: "hot-foil", label: "Hot-Foil Systems", technologyId: "vision-verify" },
 ]
+
+export interface ProductSpecRow {
+  label: string
+  value: string
+}
+
+export interface ProductSpecGroup {
+  title: string
+  rows: ProductSpecRow[]
+}
 
 export interface Product {
   slug: string
@@ -24,39 +37,252 @@ export interface Product {
   /** Short description from the manufacturer's own material. Absent where no
    *  source covers this exact model yet. */
   description?: string
+  /** Full technical data, grouped. Only filled where a manufacturer datasheet
+   *  covers the machine; a field the datasheet does not state is left out
+   *  rather than guessed. */
+  specs?: ProductSpecGroup[]
 }
 
 export const products: Product[] = [
   // Continuous-Inkjet Systems
   {
     slug: "alphajet-mondo",
-    name: "AlphaJet mondo",
+    name: "alphaJET mondo",
     tag: "Compact & Reliable",
-    // Source: alphaJET mondo datasheet + product overview 2026 (Koenig & Bauer Coding)
+    // Source: alphaJET mondo technical data sheet (KBA-Metronic / Koenig & Bauer Coding)
     description:
-      "Compact continuous-inkjet printer for non-pigmented inks. Up to 5 print lines at 32 pixels, speeds up to 780 m/min, an 8.4\" touchscreen and integrated solvent recovery.",
+      "Compact continuous-inkjet printer with up to 5 print lines at 32 pixels, an 8.4\" touchscreen, one-litre ink and solvent bottles and integrated solvent recovery.",
     image: "/images/products/mondo.webp",
     category: "continuous-inkjet",
+    specs: [
+      {
+        title: "Print",
+        rows: [
+          { label: "Print lines", value: "Up to 5" },
+          { label: "Print height", value: "0.8 - 15 mm (32 pixels)" },
+          { label: "Max. speed", value: "385 m/min" },
+          {
+            label: "Text and codes",
+            value: "Text, automatic time and date, consecutive numbering, barcodes, logos",
+          },
+          { label: "Fonts", value: "TrueType and a large selection of other fonts" },
+        ],
+      },
+      {
+        title: "Ink system",
+        rows: [
+          { label: "Bottles", value: "One-litre ink and solvent bottles, easily replaceable" },
+          { label: "Solvent recovery", value: "Integrated, low solvent consumption" },
+          { label: "Refilling", value: "Clip-on bottles" },
+          { label: "Consumables", value: "Automatic identification (consumables management)" },
+        ],
+      },
+      {
+        title: "Interfaces",
+        rows: [
+          { label: "Standard", value: "USB, Ethernet, RS 232, network-capable" },
+          { label: "Alarm relay", value: "Yes" },
+          { label: "Digital I/O", value: "4 inputs / 4 outputs" },
+        ],
+      },
+      {
+        title: "Hardware",
+        rows: [
+          {
+            label: "Dimensions (control unit)",
+            value: "340 x 270 x 550 mm (incl. operating terminal)",
+          },
+          { label: "Dimensions (print head)", value: "40 x 40 x 145 mm (L x W x H)" },
+          { label: "Housing", value: "Stainless steel, IP 65, no compressed air required" },
+          { label: "Power supply", value: "86 - 264 V ±10 %, 50 - 60 Hz, max. 0.5 / 0.25 A" },
+        ],
+      },
+      {
+        title: "Environment",
+        rows: [
+          {
+            label: "Temperature / humidity",
+            value: "+5 to +40 °C; relative humidity max. 90 %, non-condensing",
+          },
+        ],
+      },
+      {
+        title: "Operation",
+        rows: [
+          {
+            label: "Display",
+            value: "8.4\" TFT touchscreen, resistive and solvent-resistant, WYSIWYG interface",
+          },
+          { label: "User management", value: "User profiles, easy language changeover" },
+          { label: "Error diagnosis", value: "Automatic, displayed in clear text" },
+          { label: "Print head", value: "Integrated stroboscopic magnifying glass for ink-jet monitoring" },
+          { label: "Print head bending radius", value: "At least 250 mm" },
+        ],
+      },
+    ],
   },
   {
     slug: "alphajet-into",
-    name: "AlphaJet into",
+    name: "alphaJET into",
     tag: "Advanced Touch Control",
-    // Source: alphaJET into datasheet (Koenig & Bauer Coding)
+    // Source: alphaJET into technical data sheet (KBA-Metronic / Koenig & Bauer Coding)
     description:
-      "Continuous-inkjet printer for pigmented and dye-based inks. Up to 5 print lines, up to 460 m/min, 1-litre ink and solvent bottles, integrated solvent recovery, no compressed air required.",
+      "Continuous-inkjet printer for pigmented and dye-based inks. Up to 5 print lines, up to 460 m/min, one-litre ink and solvent bottles, integrated solvent recovery and no compressed air required.",
     image: "/images/products/into0.png",
     category: "continuous-inkjet",
+    specs: [
+      {
+        title: "Print",
+        rows: [
+          { label: "Print lines", value: "Up to 5" },
+          { label: "Print height", value: "0.8 - 15 mm (32 pixels)" },
+          { label: "Max. speed", value: "460 m/min (5 x 5 matrix)" },
+          {
+            label: "Text and codes",
+            value:
+              "Text, time and date, numbering with autostop, text list, consecutive numbering, barcodes, Data Matrix codes, logos",
+          },
+          { label: "Fonts", value: "TrueType fonts; customised software optional" },
+        ],
+      },
+      {
+        title: "Ink system",
+        rows: [
+          { label: "Ink types", value: "Pigmented and dye-based inks" },
+          { label: "Solvent recovery", value: "Integrated, efficient and ecological consumption figures" },
+          { label: "Bottles", value: "One-litre ink and solvent bottles" },
+          { label: "Compressed air", value: "Not required" },
+        ],
+      },
+      {
+        title: "Interfaces",
+        rows: [
+          { label: "Standard", value: "USB, Ethernet, RS 232, network-capable" },
+          { label: "Alarm relay", value: "Potential-free, programmable" },
+          { label: "Digital I/O", value: "8 inputs / 4 outputs" },
+          { label: "Additional", value: "4-colour signal beacon, remote socket" },
+        ],
+      },
+      {
+        title: "Hardware",
+        rows: [
+          {
+            label: "Dimensions (control unit)",
+            value: "320 x 320 x 620 mm (incl. operating terminal)",
+          },
+          { label: "Dimensions (print head)", value: "40 x 40 x 145 mm (L x W x H)" },
+          { label: "Housing", value: "Stainless steel, IP 65, no compressed air required" },
+          { label: "Power supply", value: "86 - 264 V ±10 %, 50 - 60 Hz, max. 1.0 / 0.5 A" },
+        ],
+      },
+      {
+        title: "Environment",
+        rows: [
+          {
+            label: "Temperature / humidity",
+            value: "+5 to +40 °C; relative humidity max. 90 %, non-condensing",
+          },
+        ],
+      },
+      {
+        title: "Operation",
+        rows: [
+          { label: "Error diagnosis", value: "Automatic, displayed in clear text" },
+          {
+            label: "Monitoring",
+            value: "Ink return control, automatic viscosity and ink level control, remote print-error monitoring",
+          },
+          { label: "Print head", value: "Integrated stroboscopic magnifying glass for ink-jet monitoring" },
+          { label: "Print head bending radius", value: "At least 250 mm" },
+        ],
+      },
+    ],
   },
   {
     slug: "alphajet-5",
-    name: "AlphaJet 5",
+    name: "alphaJET 5 X-FP",
     tag: "High Performance",
-    // Source: product overview 2026, alphaJET 5 row (Koenig & Bauer Coding)
+    // Source: alphaJET 5 X-FP data sheet (Koenig & Bauer Coding)
     description:
-      "Continuous-inkjet printer in SP, HS and HS-M versions. Speeds up to 1,300 m/min, pigmented or non-pigmented inks, Smart Start technology and RE-SOLVE Ultra solvent recovery.",
+      "Continuous-inkjet printer with a 55 µm nozzle and up to 48 dots of print height, up to 950 m/min, RE-SOLVE Ultra solvent recovery and a 10.4\" touchscreen that works through gloves.",
     image: "/images/products/AJ5.webp",
     category: "continuous-inkjet",
+    specs: [
+      {
+        title: "Print",
+        rows: [
+          { label: "Model", value: "alphaJET 5 X-FP" },
+          { label: "Nozzle size", value: "55 µm" },
+          { label: "Print height max.", value: "48 dots" },
+          { label: "Print speed max.", value: "Up to 950 m/min" },
+          {
+            label: "Print speed at 2.5 mm character width",
+            value: "Up to 460 m/min (varies with size, content and material)",
+          },
+          {
+            label: "Codes",
+            value: "Barcodes, Data Matrix codes, QR codes, dot code, logos",
+          },
+          {
+            label: "Fonts",
+            value: "TrueType, Unicode, international character sets",
+          },
+        ],
+      },
+      {
+        title: "Ink system",
+        rows: [
+          { label: "Ink variety", value: "Standard, High-Contrast, Special" },
+          { label: "Solvent recovery", value: "RE-SOLVE Ultra" },
+        ],
+      },
+      {
+        title: "Interfaces",
+        rows: [
+          {
+            label: "Standard",
+            value: "Ethernet, RS 232, USB, alarm relay (potential free)",
+          },
+          { label: "Digital I/O", value: "8 inputs / 4 outputs" },
+          { label: "Additional", value: "2x product sensor / encoder, remote connection" },
+          { label: "Options", value: "Optional signal pole" },
+        ],
+      },
+      {
+        title: "Hardware",
+        rows: [
+          { label: "Dimensions (printer)", value: "620 x 320 x 321 mm (H x W x D)" },
+          { label: "Dimensions (print head)", value: "190 x 47 x 40 mm (H x W x D)" },
+          { label: "Weight", value: "23 kg (housing)" },
+          { label: "Head cable", value: "4 m / 6 m (optional)" },
+          { label: "Connection values", value: "110 - 230 V, ±10 %; 1 - 0.5 A" },
+        ],
+      },
+      {
+        title: "Environment",
+        rows: [
+          {
+            label: "Temperature / humidity",
+            value: "+5 to +45 °C; relative humidity max. 90 %, non-condensing",
+          },
+        ],
+      },
+      {
+        title: "Operation and software",
+        rows: [
+          { label: "Display", value: "10.4\" touchscreen, glove operable" },
+          {
+            label: "Software",
+            value:
+              "Text creation, automatic time and date, counter with auto-stop, text list processing, shift marking, barcodes, Data Matrix, QR, dot code, logos, TrueType, Unicode",
+          },
+          {
+            label: "Diagnosis",
+            value: "Automatic plain-text diagnosis with categorisation, WYSIWYG print preview, consumable status",
+          },
+        ],
+      },
+    ],
   },
 
   // Laser Systems
@@ -260,4 +486,13 @@ export function getRelatedProducts(product: Product, limit = 3): Product[] {
 
 export function getProductHref(slug: string): string {
   return `/products/${slug}`
+}
+
+export function getProductTechnologyHref(categoryId: string): string | undefined {
+  const technologyId = getProductCategory(categoryId)?.technologyId
+  return technologyId ? `/technologies/${encodeURIComponent(technologyId)}` : undefined
+}
+
+export function getProductsHref(categoryId?: string): string {
+  return categoryId ? `/products#${categoryId}` : "/products"
 }

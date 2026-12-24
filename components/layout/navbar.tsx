@@ -138,10 +138,10 @@ export function Navbar() {
                             </div>
                             <div className="border-t border-border p-4 bg-muted/30">
                               <Link
-                                href="/technologies"
+                                href="/products"
                                 className="text-sm text-primary hover:underline"
                               >
-                                View all technologies →
+                                View all machines →
                               </Link>
                             </div>
                           </div>

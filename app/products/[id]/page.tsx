@@ -85,14 +85,21 @@ export default async function ProductPage({ params }: Props) {
                 <ChevronRight className="size-3.5" />
               </li>
               <li>
-                <Link href="/#products" className="hover:text-foreground transition-colors">
+                <Link href="/products" className="hover:text-foreground transition-colors">
                   Products
                 </Link>
               </li>
               <li aria-hidden="true">
                 <ChevronRight className="size-3.5" />
               </li>
-              <li>{categoryLabel}</li>
+              <li>
+                <Link
+                  href={`/products#${product.category}`}
+                  className="hover:text-foreground transition-colors"
+                >
+                  {categoryLabel}
+                </Link>
+              </li>
               <li aria-hidden="true">
                 <ChevronRight className="size-3.5" />
               </li>
@@ -158,11 +165,62 @@ export default async function ProductPage({ params }: Props) {
                     </a>
                   </Button>
                 </div>
+
+                {!product.specs && (
+                  <p className="text-sm text-muted-foreground mt-5">
+                    Full technical data sheet for this machine available on request.
+                  </p>
+                )}
               </div>
             </ScrollReveal>
           </div>
         </div>
       </section>
+
+      {/* Technical Specifications */}
+      {product.specs && product.specs.length > 0 && (
+        <section className="relative py-16 lg:py-24 bg-muted/20 border-t border-border">
+          <div className="container mx-auto px-6">
+            <ScrollReveal className="text-center mb-12">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <div className="h-px w-12 bg-primary" />
+                <span className="text-primary font-medium tracking-wider uppercase text-sm">
+                  Technical Data
+                </span>
+                <div className="h-px w-12 bg-primary" />
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
+                Technical Specifications
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
+                Manufacturer&apos;s data for the {product.name}, taken from the
+                Koenig &amp; Bauer Coding technical data sheet.
+              </p>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto items-start">
+              {product.specs.map((group) => (
+                <StaggerContainer key={group.title} className="glass-card p-6">
+                  <StaggerItem>
+                    <h3 className="text-lg font-semibold text-primary mb-4">{group.title}</h3>
+                    <dl className="divide-y divide-border">
+                      {group.rows.map((row) => (
+                        <div
+                          key={row.label}
+                          className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-1 sm:gap-4 py-2.5"
+                        >
+                          <dt className="text-sm text-muted-foreground">{row.label}</dt>
+                          <dd className="text-sm font-medium">{row.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </StaggerItem>
+                </StaggerContainer>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
