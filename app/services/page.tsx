@@ -25,7 +25,6 @@ export default function ServicesPage() {
       {/* Hero Section */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 gradient-mesh opacity-50" />
-        <div className="absolute inset-0 grid-pattern opacity-30" />
 
         <div className="relative container mx-auto px-6">
           <ScrollReveal className="text-center max-w-4xl mx-auto">
@@ -112,7 +111,6 @@ export default function ServicesPage() {
 
       {/* Support Highlights */}
       <section className="relative py-24 bg-muted/20">
-        <div className="absolute inset-0 grid-pattern opacity-30" />
 
         <div className="relative container mx-auto px-6">
           <ScrollReveal className="text-center mb-16">
@@ -147,7 +145,6 @@ export default function ServicesPage() {
       {/* CTA Section */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20" />
-        <div className="absolute inset-0 grid-pattern opacity-50" />
         <div className="absolute left-0 top-0 w-[600px] h-[600px] gradient-radial-teal opacity-40" />
         <div className="absolute right-0 bottom-0 w-[600px] h-[600px] gradient-radial-teal opacity-40" />
 

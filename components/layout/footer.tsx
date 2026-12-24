@@ -65,7 +65,6 @@ export function Footer() {
     <footer className="relative bg-industrial-darker border-t border-border overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 gradient-mesh opacity-30" />
-      <div className="absolute inset-0 grid-pattern opacity-50" />
 
       {/* Newsletter Section */}
       <div className="relative border-b border-border">

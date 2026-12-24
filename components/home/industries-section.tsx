@@ -20,7 +20,6 @@ export function IndustriesSection() {
   return (
     <section className="relative py-24 bg-muted/30 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 grid-pattern opacity-30" />
 
       <div className="relative container mx-auto px-6">
         {/* Header */}

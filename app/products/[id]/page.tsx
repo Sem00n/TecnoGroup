@@ -209,7 +209,6 @@ export default async function ProductPage({ params }: Props) {
       {/* CTA Section */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20" />
-        <div className="absolute inset-0 grid-pattern opacity-50" />
 
         <div className="relative container mx-auto px-6 text-center">
           <ScrollReveal>

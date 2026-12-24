@@ -67,7 +67,6 @@ export default function ContactPage() {
       {/* Hero Section */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 gradient-mesh opacity-50" />
-        <div className="absolute inset-0 grid-pattern opacity-30" />
 
         <div className="relative container mx-auto px-6">
           <ScrollReveal className="text-center max-w-4xl mx-auto">

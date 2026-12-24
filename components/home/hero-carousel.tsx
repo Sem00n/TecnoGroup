@@ -169,7 +169,6 @@ export function HeroCarousel() {
       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
 
       {/* Grid Pattern Overlay */}
-      <div className="absolute inset-0 grid-pattern opacity-30" />
 
       {/* Content */}
       <div className="relative container mx-auto px-6 h-full flex items-center">

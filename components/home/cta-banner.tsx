@@ -10,7 +10,6 @@ export function CTABanner() {
     <section className="relative py-24 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20" />
-      <div className="absolute inset-0 grid-pattern opacity-50" />
 
       {/* Glow Effects */}
       <div className="absolute left-0 top-0 w-[600px] h-[600px] gradient-radial-teal opacity-40" />
