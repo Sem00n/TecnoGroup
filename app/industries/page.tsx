@@ -5,6 +5,8 @@ import Link from "next/link"
 import { Navbar, Footer } from "@/components/layout"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard, Parallax } from "@/components/animations"
 import { industries } from "@/lib/data"
+import { videosForIndustry } from "@/lib/videos"
+import { RelatedVideos } from "@/components/videos/related-videos"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, CheckCircle, Pill, Utensils, Sparkles, Car, Cpu, Building, AlertTriangle } from "lucide-react"
 
@@ -139,6 +141,8 @@ export default function IndustriesPage() {
                   </Button>
                 </ScrollReveal>
               </div>
+
+              <RelatedVideos videos={videosForIndustry(industry.id)} />
             </div>
           </section>
         )

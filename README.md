@@ -33,3 +33,21 @@ To learn more, take a look at the following resources:
 - [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
 
 <a href="https://v0.app/chat/api/kiro/clone/Sem00n/v0-tgi" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+
+## Demo videos (In Action)
+
+The homepage "In Action" section, and the clips that appear on the industry and
+technology pages, are driven by one list: `lib/videos.ts`.
+
+To add a clip:
+
+1. Put the clip in `public/videos/demo/<name>.mp4` - 6-10 s, no audio, H.264,
+   under 1 MB.
+2. Export a poster frame to `public/images/videos/<name>.webp` - about 960 px
+   wide, compressed.
+3. Add one entry to `demoVideos` in `lib/videos.ts`. Add `industryId` and/or
+   `technologyId` if the clip should also appear on those pages.
+
+Nothing else changes. Cards show the poster first, fetch the clip only when it
+is near the viewport, play it muted and looped, and fall back to the poster with
+a "Clip unavailable" note when a file is missing.

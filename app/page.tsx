@@ -8,6 +8,7 @@ import {
   ProductsShowcase,
   CTABanner,
 } from "@/components/home"
+import { VideoSection } from "@/components/videos/video-section"
 
 export default function HomePage() {
   return (
@@ -18,6 +19,7 @@ export default function HomePage() {
       <StatsSection />
       <TechnologiesPreview />
       <IndustriesSection />
+      <VideoSection />
       <ProductsShowcase />
       <CTABanner />
       <Footer />

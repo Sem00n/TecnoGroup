@@ -4,6 +4,8 @@ import Link from "next/link"
 import { Navbar, Footer } from "@/components/layout"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard } from "@/components/animations"
 import { technologies, categoryLabels } from "@/lib/data"
+import { videosForTechnology } from "@/lib/videos"
+import { RelatedVideos } from "@/components/videos/related-videos"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, ArrowRight, CheckCircle, Download, Phone, Mail, Settings } from "lucide-react"
 import type { Metadata } from "next"
@@ -46,6 +48,8 @@ export default async function ProductDetailPage({ params }: Props) {
   const relatedProducts = technologies
     .filter((t) => t.category === product.category && t.id !== product.id)
     .slice(0, 3)
+
+  const actionClips = videosForTechnology(product.id)
 
   return (
     <main className="min-h-screen">
@@ -207,6 +211,15 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* In Action */}
+      {actionClips.length > 0 && (
+        <section className="relative py-16 bg-muted/20">
+          <div className="container mx-auto px-6">
+            <RelatedVideos videos={actionClips} />
+          </div>
+        </section>
+      )}
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
