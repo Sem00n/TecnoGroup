@@ -6,7 +6,7 @@ export interface Technology {
   id: string
   name: string
   shortName: string
-  category: "inkjet" | "laser" | "thermal" | "print-apply" | "vision"
+  category: "inkjet" | "dod" | "laser" | "thermal" | "print-apply" | "vision"
   tagline: string
   description: string
   features: string[]
@@ -99,7 +99,7 @@ export const technologies: Technology[] = [
     id: "dod-inkjet",
     name: "DOD-Inkjet Systems",
     shortName: "DOD-Inkjet Systems",
-    category: "laser",
+    category: "dod",
     tagline: "High-Resolution Print Quality",
     description:
       "betaJET DOD inkjet systems deliver high-resolution printing for variable data, texts, logos, 1D and 2D codes. Designed for primary, secondary, and tertiary packaging, they provide reliable marking on absorbent and non-absorbent surfaces across a wide range of industries . ",
@@ -621,6 +621,7 @@ export const heroSlides: HeroSlide[] = [
 
 export const categoryLabels: Record<Technology["category"], string> = {
   inkjet: "Continuous Inkjet",
+  dod: "DOD-Inkjet Systems",
   laser: "Laser Coding",
   thermal: "Thermal Transfer (TTO)",
   "print-apply": "Print & Apply",
