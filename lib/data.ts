@@ -33,7 +33,7 @@ export const technologies: Technology[] = [
     category: "inkjet",
     tagline: "High-speed continuous inkjet for production lines",
     description:
-      "The alphaJET series delivers reliable, high-speed coding on virtually any substrate. Ideal for food & beverage, pharmaceutical, and industrial applications requiring 24/7 operation with minimal maintenance.",
+      "Reliable, high-speed coding on virtually any substrate, for 24/7 operation.",
     features: [
       "Auto-cleaning print head",
       "Quick-dry inks for all surfaces",
@@ -69,7 +69,7 @@ export const technologies: Technology[] = [
     category: "laser",
     tagline: "Permanent marking without consumables",
     description:
-      "CO2 laser coders provide permanent, high-contrast marks on organic materials, plastics, and coated surfaces. Zero consumables mean lower operating costs and environmental impact.",
+      "Permanent, high-contrast marks on plastics and coatings, with zero consumables.",
     features: [
       "No consumables required",
       "Permanent, tamper-proof marks",
@@ -102,7 +102,7 @@ export const technologies: Technology[] = [
     category: "dod",
     tagline: "High-Resolution Print Quality",
     description:
-      "betaJET DOD inkjet systems deliver high-resolution printing for variable data, texts, logos, 1D and 2D codes. Designed for primary, secondary, and tertiary packaging, they provide reliable marking on absorbent and non-absorbent surfaces across a wide range of industries . ",
+      "High-resolution printing of variable data, texts, logos and 1D and 2D codes.",
     features: [
       "High-resolution printing up to 360 × 1,440 dpi",
       "Print heights up to 72 mm",
@@ -138,7 +138,7 @@ export const technologies: Technology[] = [
     category: "thermal",
     tagline: "High-resolution coding on flexible packaging",
     description:
-      "ttPRINT thermal transfer printers print high-resolution, durable codes straight onto flexible packaging: films, pouches, tray seals, folding cartons and labels. A heated print head transfers pigment from a ribbon onto the packaging, so batch numbers, dates, serial numbers and 1D and 2D barcodes stay sharp and abrasion-resistant at line speed.",
+      "Durable codes printed straight onto flexible packaging, films, pouches and labels.",
     features: [
       "300 dpi (12 dots/mm) print resolution",
       "Prints on films, pouches, tray seals, labels and folding cartons",
@@ -176,7 +176,7 @@ export const technologies: Technology[] = [
     category: "print-apply",
     tagline: "Intelligent Coding & Marking",
     description:
-      "Exact, flexible, and fully automated labelling solutions for products, packaging, and pallets. The 4PL system combines powerful printing technology with precise label application to support efficient production processes.",
+      "Flexible, fully automated labelling for products, packaging and pallets.",
     features: [
       "Fully automated label application",
       "Print speed up to 457 mm/s",
@@ -211,7 +211,7 @@ export const technologies: Technology[] = [
     category: "vision",
     tagline: "Maximum Functionality",
     description:
-      "High economic efficiency and reliable operation for brilliant prints. hpdSYSTEM printers deliver robust, durable, and precise marking for demanding production environments.",
+      "Robust, durable and precise marking for demanding production environments.",
     features: [
       "Economical operation",
       "Reliable performance",

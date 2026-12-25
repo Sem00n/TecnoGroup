@@ -6,6 +6,7 @@ import Image from "next/image"
 import { Phone, Mail, MapPin, Facebook, ArrowUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { navigation } from "@/lib/data"
+import { productCategoryList } from "@/lib/products"
 import { ScrollReveal, AnimatedLine } from "@/components/animations"
 import { WEB3FORMS_ENDPOINT, WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms"
 
@@ -186,13 +187,13 @@ export function Footer() {
             <div>
               <h4 className="font-semibold text-lg mb-6">Technologies</h4>
               <ul className="space-y-4">
-                {navigation.technologies.map((item) => (
-                  <li key={item.name}>
+                {productCategoryList.map((category) => (
+                  <li key={category.id}>
                     <Link
-                      href={item.href}
+                      href={`/products#${category.id}`}
                       className="text-muted-foreground hover:text-primary transition-colors text-sm"
                     >
-                      {item.name}
+                      {category.label}
                     </Link>
                   </li>
                 ))}
