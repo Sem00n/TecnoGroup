@@ -6,7 +6,7 @@ export interface Technology {
   id: string
   name: string
   shortName: string
-  category: "inkjet" | "laser" | "thermal" | "print-apply" | "vision"
+  category: "inkjet" | "dod" | "laser" | "thermal" | "print-apply" | "vision"
   tagline: string
   description: string
   features: string[]
@@ -33,7 +33,7 @@ export const technologies: Technology[] = [
     category: "inkjet",
     tagline: "High-speed continuous inkjet for production lines",
     description:
-      "The alphaJET series delivers reliable, high-speed coding on virtually any substrate. Ideal for food & beverage, pharmaceutical, and industrial applications requiring 24/7 operation with minimal maintenance.",
+      "Reliable, high-speed coding on virtually any substrate, for 24/7 operation.",
     features: [
       "Auto-cleaning print head",
       "Quick-dry inks for all surfaces",
@@ -69,7 +69,7 @@ export const technologies: Technology[] = [
     category: "laser",
     tagline: "Permanent marking without consumables",
     description:
-      "CO2 laser coders provide permanent, high-contrast marks on organic materials, plastics, and coated surfaces. Zero consumables mean lower operating costs and environmental impact.",
+      "Permanent, high-contrast marks on plastics and coatings, with zero consumables.",
     features: [
       "No consumables required",
       "Permanent, tamper-proof marks",
@@ -96,13 +96,13 @@ export const technologies: Technology[] = [
     image: "/images/technologies/csm_Laser_Avocado_900x675_461dc0bd27.webp",
   },
   {
-    id: "DOD-Inkjet Systems",
+    id: "dod-inkjet",
     name: "DOD-Inkjet Systems",
     shortName: "DOD-Inkjet Systems",
-    category: "laser",
+    category: "dod",
     tagline: "High-Resolution Print Quality",
     description:
-      "betaJET DOD inkjet systems deliver high-resolution printing for variable data, texts, logos, 1D and 2D codes. Designed for primary, secondary, and tertiary packaging, they provide reliable marking on absorbent and non-absorbent surfaces across a wide range of industries . ",
+      "High-resolution printing of variable data, texts, logos and 1D and 2D codes.",
     features: [
       "High-resolution printing up to 360 × 1,440 dpi",
       "Print heights up to 72 mm",
@@ -130,44 +130,42 @@ export const technologies: Technology[] = [
     image: "/images/technologies/DoD.jpg",
   },
 
-  // THERMAL INKJET
+  // THERMAL TRANSFER OVERPRINT (TTO)
   {
-    id: "tij-400",
-    name: "Thermal Transfer Printer – ttPRINT",
-    shortName: "TIJ-400",
+    id: "tto-ttprint",
+    name: "Thermal Transfer Overprint (TTO)",
+    shortName: "ttPRINT",
     category: "thermal",
-    tagline: "High-resolution printing for flexible packaging",
+    tagline: "High-resolution coding on flexible packaging",
     description:
-      "ttPRINT thermal transfer printers provide high-resolution, durable printing on flexible packaging materials such as pouches, tray seals, films, folding cartons, and labels. They are suitable for printing text, logos, 1D and 2D barcodes, QR codes, serial numbers, batch codes, and date markings.",
+      "Durable codes printed straight onto flexible packaging, films, pouches and labels.",
     features: [
-      "Up to 300 dpi resolution",
-      "High-resolution printing",
-      "Suitable for flexible packaging",
-      "Durable and abrasion-resistant marking",
-      "1D and 2D barcode printing",
-      "Automatic ribbon save function",
-      "Easy integration into production lines",
-      "Available in custom configurations up to 1,000 mm width",
-
+      "300 dpi (12 dots/mm) print resolution",
+      "Prints on films, pouches, tray seals, labels and folding cartons",
+      "Text, logos, 1D and 2D barcodes and QR codes",
+      "Abrasion- and heat-resistant print",
+      "Automatic ribbon save with exchangeable cassette",
+      "Print widths 53.3 / 106.6 / 128 mm, custom widths up to 1,000 mm",
+      "Standardised mounts for existing production lines",
+      "Label software support (Labelstar Office, NiceLabel, Codesoft)",
     ],
     applications: [
       "Flexible packaging",
-      "Pouches",
-      "Tray seals",
+      "Pouches and tray seals",
       "Folding cartons",
+      "Labels",
       "Pharmaceutical packaging",
       "FMCG packaging",
-
     ],
     specifications: {
-      printSpeed: " Up to 450 mm/s",
-      resolution: "Up to 300 dpi",
-      printHeight: "53.3 mm / 106.6 mm / 128 mm",
-      connectivity: "USB, Ethernet",
-      inkTypes: "Water-based, Solvent, UV",
-      codeTypes: "Barcodes, QR codes, Graphics, Text",
+      printSpeed: "Up to 450 mm/s",
+      resolution: "300 dpi",
+      printWidth: "53.3 / 106.6 / 128 mm",
+      printArea: "Up to 128 x 3,000 mm",
+      ribbon: "Automatic ribbon save",
+      codeTypes: "1D / 2D codes, QR, text",
     },
-    image: "/images/technologies/Thermal.webp",
+    image: "/images/technologies/thermal-transfer.webp",
   },
 
   // PRINT & APPLY
@@ -178,7 +176,7 @@ export const technologies: Technology[] = [
     category: "print-apply",
     tagline: "Intelligent Coding & Marking",
     description:
-      "Exact, flexible, and fully automated labelling solutions for products, packaging, and pallets. The 4PL system combines powerful printing technology with precise label application to support efficient production processes.",
+      "Flexible, fully automated labelling for products, packaging and pallets.",
     features: [
       "Fully automated label application",
       "Print speed up to 457 mm/s",
@@ -213,7 +211,7 @@ export const technologies: Technology[] = [
     category: "vision",
     tagline: "Maximum Functionality",
     description:
-      "High economic efficiency and reliable operation for brilliant prints. hpdSYSTEM printers deliver robust, durable, and precise marking for demanding production environments.",
+      "Robust, durable and precise marking for demanding production environments.",
     features: [
       "Economical operation",
       "Reliable performance",
@@ -270,7 +268,7 @@ export const industries: Industry[] = [
     ],
     solutions: [
       "Serialization-ready coding systems",
-      "High-resolution thermal inkjet",
+      "High-resolution thermal transfer",
       "Stainless steel laser markers",
       "Vision verification integration",
     ],
@@ -543,29 +541,25 @@ export const testimonials: Testimonial[] = [
 export const navigation = {
   main: [
     { name: "Home", href: "/" },
-    { name: "Technologies", href: "/technologies" },
+    { name: "Technologies", href: "/products" },
     { name: "Industries", href: "/industries" },
     { name: "Services", href: "/services" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ],
   technologies: [
-    { name: "Continuous Inkjet", href: "/technologies?category=inkjet" },
-    { name: "Laser Coding", href: "/technologies?category=laser" },
-    { name: "Thermal Inkjet", href: "/technologies?category=thermal" },
-    { name: "Print & Apply", href: "/technologies?category=print-apply" },
-    { name: "Hot Foil", href: "/technologies?category=vision" },
+    { name: "Continuous Inkjet", href: "/products#continuous-inkjet" },
+    { name: "Laser Coding", href: "/products#laser-systems" },
+    { name: "DOD Inkjet", href: "/products#dod-inkjet" },
+    { name: "Thermal Transfer Overprint (TTO)", href: "/products#thermal-transfer" },
+    { name: "Print & Apply", href: "/products#print-apply" },
+    { name: "Hot Foil", href: "/products#hot-foil" },
   ],
   company: [
     { name: "About Us", href: "/about" },
     { name: "Careers", href: "/careers" },
     { name: "News", href: "/news" },
     { name: "Contact", href: "/contact" },
-  ],
-  legal: [
-    { name: "Privacy Policy", href: "/privacy" },
-    { name: "Terms of Service", href: "/terms" },
-    { name: "Cookie Policy", href: "/cookies" },
   ],
 }
 
@@ -584,6 +578,9 @@ export interface HeroSlide {
   };
   image?: string;
   video?: string;
+  /** Extra dark scrim over the video in dark mode, where the overlay is a shadow. */
+  videoDarkScrim?: boolean;
+  videoPanel?: string;
 }
 
 export const heroSlides: HeroSlide[] = [
@@ -593,17 +590,18 @@ export const heroSlides: HeroSlide[] = [
     subtitle: "Coding & Marking Solutions",
     description:
       "Print expiry dates, production dates, batch codes, QR codes, and variable data with high-speed industrial inkjet systems built for modern manufacturing.",
-    cta: { label: "Explore Technologies", href: "/technologies" },
-    image: "/images/hero/herro.jpg",
+    cta: { label: "Explore Technologies", href: "/products" },
+    image: "/images/hero/herro.webp",
   },
   {
     id: "2",
-    title: "German Technology. Local Expertise.",
-    subtitle: "Trusted Partner",
-    description:
-      "Official Koenig & Bauer Coding solutions for food, beverage, pharmaceutical, cosmetic, cable, packaging, and industrial manufacturing..",
-    cta: { label: "View Industries", href: "/industries" },
-    image: "/images/hero/hero-2.jpg",
+    title: "Built for Continuous Production",
+    subtitle: "On the Line",
+    description: "Watch the line run at full speed.",
+    cta: { label: "Explore Technologies", href: "/products" },
+    image: "/images/hero/hero-line-poster.webp",
+    video: "/videos/hero/hero-line.mp4",
+    videoDarkScrim: true,
   },
   {
     id: "3",
@@ -612,7 +610,8 @@ export const heroSlides: HeroSlide[] = [
     description:
       "From installation to preventive maintenance and fast technical support, we help manufacturers minimize downtime and maintain consistent production.",
     cta: { label: "Our Services", href: "/services" },
-    video: "/images/hero/technician-maintenance.mp4",
+    image: "/images/hero/technician-poster.webp",
+    video: "/videos/hero/technician-maintenance.mp4",
   },
 ]
 
@@ -622,8 +621,9 @@ export const heroSlides: HeroSlide[] = [
 
 export const categoryLabels: Record<Technology["category"], string> = {
   inkjet: "Continuous Inkjet",
+  dod: "DOD-Inkjet Systems",
   laser: "Laser Coding",
-  thermal: "Thermal Inkjet",
+  thermal: "Thermal Transfer (TTO)",
   "print-apply": "Print & Apply",
   vision: "Hot Foil",
 }

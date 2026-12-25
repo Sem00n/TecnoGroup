@@ -1,22 +1,71 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Phone, Mail, MapPin, Linkedin, Facebook, Youtube, ArrowUp } from "lucide-react"
+import { Phone, Mail, MapPin, Facebook, ArrowUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { navigation } from "@/lib/data"
+import { productCategoryList } from "@/lib/products"
 import { ScrollReveal, AnimatedLine } from "@/components/animations"
+import { WEB3FORMS_ENDPOINT, WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms"
+
+type NewsletterStatus = "idle" | "submitting" | "success" | "error"
 
 export function Footer() {
+  const [newsletterEmail, setNewsletterEmail] = useState("")
+  const [newsletterStatus, setNewsletterStatus] = useState<NewsletterStatus>("idle")
+  const [newsletterMessage, setNewsletterMessage] = useState("")
+
+  const isSubmitting = newsletterStatus === "submitting"
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
+  const handleNewsletterSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+
+    if (isSubmitting) return
+
+    setNewsletterStatus("submitting")
+    setNewsletterMessage("Subscribing...")
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: "Newsletter subscription",
+          email: newsletterEmail,
+          message: `Please add ${newsletterEmail} to the Tecno Germany International newsletter.`,
+        }),
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        setNewsletterStatus("success")
+        setNewsletterMessage("Thanks for subscribing. We'll be in touch.")
+        setNewsletterEmail("")
+      } else {
+        setNewsletterStatus("error")
+        setNewsletterMessage("Subscription failed. Please try again, or email sales@tgi-coding.com.")
+      }
+    } catch {
+      setNewsletterStatus("error")
+      setNewsletterMessage("Subscription failed. Please try again, or email sales@tgi-coding.com.")
+    }
   }
 
   return (
     <footer className="relative bg-industrial-darker border-t border-border overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 gradient-mesh opacity-30" />
-      <div className="absolute inset-0 grid-pattern opacity-50" />
 
       {/* Newsletter Section */}
       <div className="relative border-b border-border">
@@ -27,16 +76,47 @@ export function Footer() {
               <p className="text-muted-foreground mb-6">
                 Get the latest news on industrial coding technologies and solutions.
               </p>
-              <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+              >
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Email address
+                </label>
                 <input
+                  id="newsletter-email"
+                  name="email"
                   type="email"
+                  required
+                  autoComplete="email"
                   placeholder="Enter your email"
-                  className="flex-1 px-4 py-3 bg-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
+                  value={newsletterEmail}
+                  onChange={(event) => {
+                    setNewsletterEmail(event.target.value)
+                    if (newsletterStatus !== "submitting") {
+                      setNewsletterStatus("idle")
+                      setNewsletterMessage("")
+                    }
+                  }}
+                  disabled={isSubmitting}
+                  className="flex-1 px-4 py-3 bg-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 />
-                <Button type="submit" className="glow-teal-sm">
-                  Subscribe
+                <Button type="submit" className="glow-teal-sm" disabled={isSubmitting}>
+                  {isSubmitting ? "Subscribing..." : "Subscribe"}
                 </Button>
               </form>
+              <p
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                className={
+                  newsletterStatus === "error"
+                    ? "mt-3 min-h-5 text-sm text-destructive"
+                    : "mt-3 min-h-5 text-sm text-muted-foreground"
+                }
+              >
+                {newsletterMessage}
+              </p>
             </div>
           </ScrollReveal>
         </div>
@@ -55,7 +135,6 @@ export function Footer() {
                   width={120}
                   height={50}
                   className="h-12 w-auto"
-                  priority
                 />
 
                 <div className="flex flex-col">
@@ -68,18 +147,11 @@ export function Footer() {
                 </div>
               </Link>
               <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                
-               Exclusive Distributer Of Koenig & Bauer Coding in Egypt. Providing world-class industrial coding, marking, and packaging solutions 
-               sinc 2004 by hand of experience since 1995.
+                Exclusive distributor of Koenig &amp; Bauer Coding in Egypt since
+                2004, with experience in the field since 1995. We supply
+                industrial coding, marking, and packaging solutions.
               </p>
               <div className="flex items-center gap-4">
-                <a
-                  href="https://www.linkedin.com/company/18405007/admin/dashboard/"
-                  className="size-10 rounded-lg bg-muted flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-colors"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="size-5" />
-                </a>
                 <a
                   href="https://www.facebook.com/TecnoGroupInternational/"
                   className="size-10 rounded-lg bg-muted flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-colors"
@@ -87,7 +159,6 @@ export function Footer() {
                 >
                   <Facebook className="size-5" />
                 </a>
-              
               </div>
             </div>
           </ScrollReveal>
@@ -116,13 +187,13 @@ export function Footer() {
             <div>
               <h4 className="font-semibold text-lg mb-6">Technologies</h4>
               <ul className="space-y-4">
-                {navigation.technologies.map((item) => (
-                  <li key={item.name}>
+                {productCategoryList.map((category) => (
+                  <li key={category.id}>
                     <Link
-                      href={item.href}
+                      href={`/products#${category.id}`}
                       className="text-muted-foreground hover:text-primary transition-colors text-sm"
                     >
-                      {item.name}
+                      {category.label}
                     </Link>
                   </li>
                 ))}
@@ -136,20 +207,22 @@ export function Footer() {
               <h4 className="font-semibold text-lg mb-6">Contact Us</h4>
               <ul className="space-y-4">
                 <li>
-                  <a
-                    href="tel:+201277794876"
-                    className="flex items-start gap-3 text-muted-foreground hover:text-primary transition-colors text-sm group"
-                  >
-                    <Phone className="size-5 shrink-0 mt-0.5 group-hover:text-primary transition-colors" />
-                    <span>+201277794876</span>
-                  </a>
-                   <a
-                    href="tel:+201227438215"
-                    className="flex items-start gap-3 text-muted-foreground hover:text-primary transition-colors text-sm group"
-                  >
-                    <Phone className="size-5 shrink-0 mt-0.5 group-hover:text-primary transition-colors" />
-                    <span>+201227438215</span>
-                  </a>
+                  <div className="flex flex-col gap-2">
+                    <a
+                      href="tel:+201277794876"
+                      className="flex items-start gap-3 text-muted-foreground hover:text-primary transition-colors text-sm group"
+                    >
+                      <Phone className="size-5 shrink-0 mt-0.5 group-hover:text-primary transition-colors" />
+                      <span>+201277794876</span>
+                    </a>
+                    <a
+                      href="tel:+201227438215"
+                      className="flex items-start gap-3 text-muted-foreground hover:text-primary transition-colors text-sm group"
+                    >
+                      <Phone className="size-5 shrink-0 mt-0.5 group-hover:text-primary transition-colors" />
+                      <span>+201227438215</span>
+                    </a>
+                  </div>
                 </li>
                 <li>
                   <a
@@ -164,7 +237,7 @@ export function Footer() {
                   <div className="flex items-start gap-3 text-muted-foreground text-sm">
                     <MapPin className="size-5 shrink-0 mt-0.5" />
                     <span>
-                      10 Mostafa El Bradei , El Nozha Elgdida ,cairo, Egypt
+                      10 Mostafa El Bradei, El Nozha El Gedida, Cairo, Egypt
                     </span>
                   </div>
                 </li>
@@ -180,17 +253,6 @@ export function Footer() {
           <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} Tecno Germany Int. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            {navigation.legal.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-muted-foreground hover:text-primary transition-colors text-sm"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import { Navbar, Footer } from "@/components/layout"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard, MagneticButton } from "@/components/animations"
 import { Button } from "@/components/ui/button"
 import { Phone, Mail, MapPin, Clock, Send, MessageCircle, ArrowRight, CheckCircle } from "lucide-react"
+import { WEB3FORMS_ENDPOINT, WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms"
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({
@@ -24,14 +25,14 @@ export default function ContactPage() {
   setIsSubmitting(true);
 
   try {
-    const response = await fetch("https://api.web3forms.com/submit", {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
       body: JSON.stringify({
-        access_key: "2e92862d-c106-4923-b2e8-01ead21a98d6",
+        access_key: WEB3FORMS_ACCESS_KEY,
         name: formState.name,
         email: formState.email,
         company: formState.company,
@@ -66,7 +67,6 @@ export default function ContactPage() {
       {/* Hero Section */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 gradient-mesh opacity-50" />
-        <div className="absolute inset-0 grid-pattern opacity-30" />
 
         <div className="relative container mx-auto px-6">
           <ScrollReveal className="text-center max-w-4xl mx-auto">
@@ -133,7 +133,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="font-semibold mb-2">Location</h3>
                 <p className="text-muted-foreground text-sm">
-                  10 Mostafa El Bradei , El Nozha Elgdida ,cairo, Egypt
+                  10 Mostafa El Bradei, El Nozha El Gedida, Cairo, Egypt
                 </p>
               </div>
             </StaggerItem>
@@ -372,7 +372,7 @@ export default function ContactPage() {
 
   <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
     <p className="text-sm text-muted-foreground">
-      10 Mostafa El Bradei, El Nozha Elgdida, Cairo, Egypt
+      10 Mostafa El Bradei, El Nozha El Gedida, Cairo, Egypt
     </p>
 
     <Button asChild variant="link" size="sm" className="p-0 mt-1 h-auto">

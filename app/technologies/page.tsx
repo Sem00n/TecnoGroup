@@ -8,10 +8,11 @@ import { ProductModal } from "@/components/technologies/product-modal"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard } from "@/components/animations"
 import { technologies, categoryLabels, type Technology } from "@/lib/data"
 import { cn } from "@/lib/utils"
-import { ArrowRight, Zap, Target, Printer, Eye, Box } from "lucide-react"
+import { ArrowRight, Zap, Target, Printer, Eye, Box, Droplets } from "lucide-react"
 
 const categoryIcons: Record<Technology["category"], React.ComponentType<{ className?: string }>> = {
   inkjet: Printer,
+  dod: Droplets,
   laser: Zap,
   thermal: Target,
   "print-apply": Box,
@@ -21,6 +22,7 @@ const categoryIcons: Record<Technology["category"], React.ComponentType<{ classN
 const categories: { id: Technology["category"] | "all"; label: string }[] = [
   { id: "all", label: "All Technologies" },
   { id: "inkjet", label: categoryLabels.inkjet },
+  { id: "dod", label: categoryLabels.dod },
   { id: "laser", label: categoryLabels.laser },
   { id: "thermal", label: categoryLabels.thermal },
   { id: "print-apply", label: categoryLabels["print-apply"] },
@@ -59,7 +61,6 @@ function TechnologiesContent() {
       {/* Hero Section */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 gradient-mesh opacity-50" />
-        <div className="absolute inset-0 grid-pattern opacity-30" />
 
         <div className="relative container mx-auto px-6">
           <ScrollReveal className="text-center max-w-4xl mx-auto">

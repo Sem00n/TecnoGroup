@@ -43,7 +43,7 @@ const categories = [
   {
     id: "vision",
     name: categoryLabels.vision,
-    description: "100% code verification and inspection",
+    description: "Hot-foil coding for labels and flexible film",
     icon: Eye,
     image: "/images/categories/vision.jpg",
     color: "from-primary/20 to-accent/20",
@@ -52,7 +52,7 @@ const categories = [
 
 export function TechnologiesPreview() {
   return (
-    <section className="relative py-24 overflow-hidden">
+    <section id="tech" className="relative py-24 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 gradient-mesh opacity-50" />
 

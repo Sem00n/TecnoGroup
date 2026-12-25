@@ -5,6 +5,8 @@ import Link from "next/link"
 import { Navbar, Footer } from "@/components/layout"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard, Parallax } from "@/components/animations"
 import { industries } from "@/lib/data"
+import { videosForIndustry } from "@/lib/videos"
+import { RelatedVideos } from "@/components/videos/related-videos"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, CheckCircle, Pill, Utensils, Sparkles, Car, Cpu, Building, AlertTriangle } from "lucide-react"
 
@@ -25,7 +27,6 @@ export default function IndustriesPage() {
       {/* Hero Section */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 gradient-mesh opacity-50" />
-        <div className="absolute inset-0 grid-pattern opacity-30" />
 
         <div className="relative container mx-auto px-6">
           <ScrollReveal className="text-center max-w-4xl mx-auto">
@@ -139,6 +140,8 @@ export default function IndustriesPage() {
                   </Button>
                 </ScrollReveal>
               </div>
+
+              <RelatedVideos videos={videosForIndustry(industry.id)} />
             </div>
           </section>
         )
@@ -147,7 +150,6 @@ export default function IndustriesPage() {
       {/* CTA Section */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20" />
-        <div className="absolute inset-0 grid-pattern opacity-50" />
 
         <div className="relative container mx-auto px-6 text-center">
           <ScrollReveal>
