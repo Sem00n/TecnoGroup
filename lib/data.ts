@@ -96,7 +96,7 @@ export const technologies: Technology[] = [
     image: "/images/technologies/csm_Laser_Avocado_900x675_461dc0bd27.webp",
   },
   {
-    id: "DOD-Inkjet Systems",
+    id: "dod-inkjet",
     name: "DOD-Inkjet Systems",
     shortName: "DOD-Inkjet Systems",
     category: "laser",

@@ -12,7 +12,7 @@ export interface ProductCategory {
 export const productCategoryList: ProductCategory[] = [
   { id: "continuous-inkjet", label: "Continuous-Inkjet Systems", technologyId: "alpha-jet" },
   { id: "laser-systems", label: "Laser Systems", technologyId: "laser-co2" },
-  { id: "dod-inkjet", label: "DOD-Inkjet Systems", technologyId: "DOD-Inkjet Systems" },
+  { id: "dod-inkjet", label: "DOD-Inkjet Systems", technologyId: "dod-inkjet" },
   { id: "thermal-transfer", label: "Thermal-Transfer Systems", technologyId: "tto-ttprint" },
   { id: "print-apply", label: "Print & Apply Systems", technologyId: "print-apply-2000" },
   { id: "hot-foil", label: "Hot-Foil Systems", technologyId: "vision-verify" },
