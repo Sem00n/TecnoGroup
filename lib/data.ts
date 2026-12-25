@@ -590,7 +590,7 @@ export const heroSlides: HeroSlide[] = [
     subtitle: "Coding & Marking Solutions",
     description:
       "Print expiry dates, production dates, batch codes, QR codes, and variable data with high-speed industrial inkjet systems built for modern manufacturing.",
-    cta: { label: "Explore Technologies", href: "/technologies" },
+    cta: { label: "Explore Technologies", href: "/products" },
     image: "/images/hero/herro.webp",
   },
   {
@@ -598,7 +598,7 @@ export const heroSlides: HeroSlide[] = [
     title: "Built for Continuous Production",
     subtitle: "On the Line",
     description: "Watch the line run at full speed.",
-    cta: { label: "Explore Technologies", href: "/technologies" },
+    cta: { label: "Explore Technologies", href: "/products" },
     image: "/images/hero/hero-line-poster.webp",
     video: "/videos/hero/hero-line.mp4",
     videoDarkScrim: true,
