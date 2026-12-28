@@ -9,6 +9,7 @@ import {
   getProductTechnologyHref,
 } from "@/lib/products"
 import { CijFaq } from "@/components/faq/cij-faq"
+import { PrintCostCalculator } from "@/components/cost/print-cost-calculator"
 import { ArrowRight } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -143,6 +144,8 @@ export default function ProductsPage() {
                   </StaggerItem>
                 ))}
               </StaggerContainer>
+
+              {category.id === "continuous-inkjet" && <PrintCostCalculator />}
             </div>
           </section>
         )
