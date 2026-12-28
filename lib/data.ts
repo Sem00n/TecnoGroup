@@ -49,13 +49,15 @@ export const technologies: Technology[] = [
       "Cable and wire marking",
       "Cosmetics packaging",
     ],
+    // Figures from the alphaJET mondo, into and 5 X-FP data sheets (lib/products.ts).
+    // The page covers the whole range, so speed is given as the range across models.
     specifications: {
-      printSpeed: "Up to 10 m/s",
-      resolution: "Up to 96 dpi",
-      printHeight: "1.5 - 20 mm",
+      printSpeed: "385 - 950 m/min",
+      printHeight: "0.8 - 15 mm",
+      resolution: "48 dots on the 5 X-FP",
+      printLines: "Up to 5",
       connectivity: "Ethernet, USB, RS-232",
-      languages: "40+ languages",
-      codeTypes: "Date, Time, Batch, Barcodes, Logos",
+      codeTypes: "Dates, barcodes, QR, logos",
     },
     image: "/images/technologies/AJ5-X.webp",
   },
