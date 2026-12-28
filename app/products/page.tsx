@@ -8,6 +8,7 @@ import {
   getProductHref,
   getProductTechnologyHref,
 } from "@/lib/products"
+import { CijFaq } from "@/components/faq/cij-faq"
 import { ArrowRight } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -73,6 +74,8 @@ export default function ProductsPage() {
           </div>
         </div>
       </section>
+
+      <CijFaq />
 
       {/* Machines by technology */}
       {productCategories.map((category, index) => {
