@@ -87,10 +87,13 @@ export const technologies: Technology[] = [
       "Wood products",
       "Leather goods",
     ],
-    // Speed and power from the laser descriptions in lib/products.ts.
+    // Source: https://coding.koenig-bauer.com/en/p/laser-systems (read 2026-12-28).
+    // SPA2 D UV 5/15 W and 250 m/min, SPA2 C 10/30/80 W and 250 m/min,
+    // SPA2 F 20/50/100 W and 600 m/min, SPA2 D 6/10/20 W and 250 m/min.
+    // The page publishes no resolution or marking field for these models.
     specifications: {
-      printSpeed: "Up to 250 m/min",
-      laserPower: "5/15 W UV, 10/30/80 W CO2, 6/20 W YAG",
+      printSpeed: "250 - 600 m/min",
+      laserPower: "5/15 W UV, 10/30/80 W CO2, 20/50/100 W fibre, 6/10/20 W YAG",
       connectivity: "Ethernet, Profinet",
       codeTypes: "Text, graphics, 2D codes",
     },
@@ -119,14 +122,16 @@ export const technologies: Technology[] = [
       "Automotive ",
       "Glass, plastic, cardboard, paper and metal surfacess",
     ],
-    // Figures from the betaJET descriptions in lib/products.ts.
+    // Source: https://coding.koenig-bauer.com/en/p/dod-inkjet-systems (read 2026-12-28).
+    // HRX GS05/GS10: 72 mm, 250 m/min, 90-360 dpi vertical, 180-1,440 dpi horizontal.
+    // MRX72e: 72 mm, 110 m/min, 180 dpi vertical, 180-720 dpi horizontal.
     specifications: {
       printSpeed: "Up to 250 m/min",
       resolution: "Up to 1,440 dpi",
       printHeight: "Up to 72 mm",
       printTechnology: "Piezo drop-on-demand",
+      inkOptions: "Oil based (mineral oil-free) / UV ink",
       codeTypes: "Texts, logos, 1D and 2D codes",
-      inkOptions: "Oil-based and UV inks",
       models: "betaJET HRX GS05 / GS10, betaJET MRX72e",
     },
     image: "/images/technologies/DoD.jpg",
@@ -159,11 +164,15 @@ export const technologies: Technology[] = [
       "Pharmaceutical packaging",
       "FMCG packaging",
     ],
-    // Speed and print surface from the ttPRINT-xs description in lib/products.ts.
+    // Source: https://coding.koenig-bauer.com/en/p/thermal-transfer-systems (read 2026-12-28).
+    // ttPRINT 53/107/128: 12 dots/mm (300 dpi), intermittent 53.3 x 75 / 106.6 x 75 / 128 x 75 mm,
+    // continuous up to 128 x 3,000 mm, 50-800 mm/s.
     specifications: {
-      printSpeed: "Up to 400 mm/s",
-      printSurface: "53 x 40 mm on the ttPRINT-xs",
-      ribbon: "Automatic ribbon save",
+      printSpeed: "Up to 800 mm/s",
+      resolution: "300 dpi (12 dots/mm)",
+      printWidth: "53.3 / 106.6 / 128 mm",
+      printSurface: "Up to 128 x 3,000 mm continuous",
+      ribbon: "Automatic ribbon save, exchange cassette",
       codeTypes: "1D / 2D codes, QR, text",
     },
     image: "/images/technologies/thermal-transfer.webp",
@@ -193,9 +202,12 @@ export const technologies: Technology[] = [
       "Corner-wrap labelling",
       "Curved surface labelling",
     ],
-    // No speeds or resolutions for the 4PL machines exist in lib/products.ts,
-    // so this page carries no numeric chips rather than unsourced ones.
+    // Source: https://coding.koenig-bauer.com/en/p/print-apply-systems (read 2026-12-28).
+    // 4PL: 457 mm/s print speed, 600 dpi resolution, label roll circumference up to 400 mm.
     specifications: {
+      printSpeed: "Up to 457 mm/s",
+      resolution: "Up to 600 dpi",
+      labelRoll: "Up to 400 mm circumference",
       systemDesign: "Modular and scalable",
       applicationMethods: "Tamp, blow, wipe, corner wrap",
       codeTypes: "All barcode types, RFID optional",
@@ -228,10 +240,14 @@ export const technologies: Technology[] = [
       "Pharmaceutical products",
       "Tires, cables and plastics",
     ],
-    // Speed and print surface from the vario and magno descriptions in lib/products.ts.
+    // Source: https://coding.koenig-bauer.com/en/p/hot-foil-systems (read 2026-12-28).
+    // vario 30 x 50 mm, 1,000 prints/min, foil 305 m, feed 2-30 mm; magno 50 x 80 mm,
+    // 305 m, feed 2-50 mm; moto 20 x 20 mm, 305 m, automatic feed; TR 15 x 15 mm, 183 m.
     specifications: {
       printSpeed: "Up to 1,000 prints/min",
       printSurface: "Up to 50 × 80 mm",
+      foilLength: "Up to 305 m",
+      foilFeed: "2 - 50 mm, infinitely adjustable",
       systemModels: "magno, moto, TR, vario",
       printMethod: "Heat and pressure transfer",
     },
