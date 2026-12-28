@@ -10,6 +10,7 @@ import { categoryLabels } from "@/lib/data"
 const categories = [
   {
     id: "inkjet",
+    href: "/products#continuous-inkjet",
     name: categoryLabels.inkjet,
     description: "High-speed continuous coding for production lines",
     icon: Printer,
@@ -18,6 +19,7 @@ const categories = [
   },
   {
     id: "laser",
+    href: "/products#laser-systems",
     name: categoryLabels.laser,
     description: "Permanent marking without consumables",
     icon: Zap,
@@ -26,6 +28,7 @@ const categories = [
   },
   {
     id: "thermal",
+    href: "/products#thermal-transfer",
     name: categoryLabels.thermal,
     description: "High-resolution cartridge-based printing",
     icon: Target,
@@ -34,6 +37,7 @@ const categories = [
   },
   {
     id: "print-apply",
+    href: "/products#print-apply",
     name: categoryLabels["print-apply"],
     description: "Automated labeling for logistics",
     icon: Box,
@@ -42,6 +46,7 @@ const categories = [
   },
   {
     id: "vision",
+    href: "/products#hot-foil",
     name: categoryLabels.vision,
     description: "Hot-foil coding for labels and flexible film",
     icon: Eye,
@@ -78,7 +83,7 @@ export function TechnologiesPreview() {
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {categories.slice(0, 3).map((category) => (
             <StaggerItem key={category.id}>
-              <Link href={`/technologies?category=${category.id}`}>
+              <Link href={category.href}>
                 <GlowCard className="glass-card h-full group cursor-pointer">
                   <div className="relative h-48 overflow-hidden rounded-t-lg">
                     <Image
@@ -116,7 +121,7 @@ export function TechnologiesPreview() {
         <StaggerContainer staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {categories.slice(3).map((category) => (
             <StaggerItem key={category.id}>
-              <Link href={`/technologies?category=${category.id}`}>
+              <Link href={category.href}>
                 <GlowCard className="glass-card h-full group cursor-pointer">
                   <div className="flex flex-col md:flex-row h-full">
                     <div className="relative w-full md:w-48 h-48 md:h-auto shrink-0 overflow-hidden rounded-t-lg md:rounded-l-lg md:rounded-tr-none">
@@ -153,7 +158,7 @@ export function TechnologiesPreview() {
         {/* CTA */}
         <ScrollReveal className="text-center">
           <Button asChild size="lg" className="glow-teal group">
-            <Link href="/technologies">
+            <Link href="/products">
               View All Technologies
               <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
             </Link>

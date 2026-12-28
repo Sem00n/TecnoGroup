@@ -65,12 +65,6 @@ export default function ProductsPage() {
                 {category.label}
               </a>
             ))}
-            <Link
-              href="/technologies"
-              className="px-4 py-2 rounded-full text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
-            >
-              Compare technologies
-            </Link>
           </div>
         </div>
       </section>
@@ -174,12 +168,6 @@ export default function ProductsPage() {
               >
                 Get a Quote
                 <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href="/technologies"
-                className="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-3 text-sm font-medium hover:bg-muted/50 transition-colors"
-              >
-                Compare technologies
               </Link>
             </div>
           </ScrollReveal>

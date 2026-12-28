@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Navbar, Footer } from "@/components/layout"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard } from "@/components/animations"
 import { technologies, categoryLabels } from "@/lib/data"
+import { getProductCategoryHrefForTechnology } from "@/lib/products"
 import { videosForTechnology } from "@/lib/videos"
 import { RelatedVideos } from "@/components/videos/related-videos"
 import { Button } from "@/components/ui/button"
@@ -63,12 +64,12 @@ export default async function ProductDetailPage({ params }: Props) {
               Home
             </Link>
             <span>/</span>
-            <Link href="/technologies" className="hover:text-foreground transition-colors">
+            <Link href="/products" className="hover:text-foreground transition-colors">
               Technologies
             </Link>
             <span>/</span>
             <Link
-              href={`/technologies?category=${product.category}`}
+              href={getProductCategoryHrefForTechnology(product.id)}
               className="hover:text-foreground transition-colors"
             >
               {categoryLabels[product.category]}
@@ -110,11 +111,11 @@ export default async function ProductDetailPage({ params }: Props) {
             <ScrollReveal direction="right">
               <div>
                 <Link
-                  href="/technologies"
+                  href="/products"
                   className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6"
                 >
                   <ArrowLeft className="size-4" />
-                  Back to Technologies
+                  Back to machines
                 </Link>
 
                 <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold mb-4">{product.name}</h1>

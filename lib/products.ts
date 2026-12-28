@@ -493,6 +493,12 @@ export function getProductTechnologyHref(categoryId: string): string | undefined
   return technologyId ? `/technologies/${encodeURIComponent(technologyId)}` : undefined
 }
 
+/** Anchor on /products for the group a technology belongs to. */
+export function getProductCategoryHrefForTechnology(technologyId: string): string {
+  const category = productCategoryList.find((item) => item.technologyId === technologyId)
+  return category ? `/products#${category.id}` : "/products"
+}
+
 export function getProductsHref(categoryId?: string): string {
   return categoryId ? `/products#${categoryId}` : "/products"
 }
