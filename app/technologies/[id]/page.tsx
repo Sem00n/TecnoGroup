@@ -11,6 +11,12 @@ import { Button } from "@/components/ui/button"
 import { ArrowLeft, ArrowRight, CheckCircle, Download, Phone, Mail, Settings } from "lucide-react"
 import type { Metadata } from "next"
 
+/** "printHeight" -> "Print height" */
+function specLabel(key: string): string {
+  const words = key.replace(/([A-Z])/g, " $1").trim().replace(/\s+/g, " ").toLowerCase()
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
+
 interface Props {
   params: Promise<{ id: string }>
 }
@@ -180,8 +186,8 @@ export default async function ProductDetailPage({ params }: Props) {
                 value && (
                   <StaggerItem key={key}>
                     <div className="glass-card p-4 text-center h-full">
-                      <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">
-                        {key.replace(/([A-Z])/g, " $1").trim()}
+                      <p className="text-xs text-muted-foreground tracking-wide mb-2">
+                        {specLabel(key)}
                       </p>
                       <p className="font-semibold text-primary">{value}</p>
                     </div>
