@@ -317,6 +317,19 @@ export const products: Product[] = [
     category: "laser-systems",
   },
   {
+    slug: "spa2-d-green",
+    name: "Spa2 D Green",
+    tag: "Green Wavelength",
+    // Source: product overview 2026, laser table (Koenig & Bauer Coding), read 2026-12-29:
+    // technology Green, 5 / 10 W, beam path 90 / 0, max. 250 m/min. The live laser page
+    // lists the other four SPA2 models only. K&B publishes no separate photo for this
+    // variant, so the SPA2 D housing shot is used.
+    description:
+      "Green laser marking system in 5 W and 10 W versions, at up to 250 m/min.",
+    image: "/images/products/spa2d.webp",
+    category: "laser-systems",
+  },
+  {
     slug: "spa2-f",
     name: "Spa2 F",
     tag: "Industrial Grade",
@@ -343,6 +356,19 @@ export const products: Product[] = [
     description:
       "Piezo drop-on-demand printer: 72 mm print height, 110 m/min, 180 dpi.",
     image: "/images/products/betajet-mrx.webp",
+    category: "dod-inkjet",
+  },
+  {
+    slug: "betajet-tjxe",
+    name: "betaJET TJXe",
+    tag: "Compact Thermal",
+    // Source: product overview 2026, betaJET table, and
+    // coding.koenig-bauer.com/en/p/dod-inkjet-systems (both read 2026-12-29):
+    // Thermal-DOD, print height 12.7 mm, max. 120 m/min, 300 - 600 dpi vertical,
+    // 300 - 900 dpi horizontal, 1.7" HMI, 40 ml self-configuring ink cartridges.
+    description:
+      "Thermal-DOD inkjet printer: 12.7 mm print height, up to 120 m/min, 600 dpi.",
+    image: "/images/products/betajet-tjx.webp",
     category: "dod-inkjet",
   },
 
@@ -380,6 +406,17 @@ export const products: Product[] = [
 
   // Print & Apply Systems
   {
+    slug: "2pl",
+    name: "2PL",
+    tag: "Compact Entry",
+    // Source: coding.koenig-bauer.com/en/p/print-apply-systems, read 2026-12-29.
+    // K&B publishes no numeric table for the 2PL, so no figures are stated here.
+    description:
+      "Compact, cost-efficient entry into print & apply labelling for simple applications.",
+    image: "/images/products/2pl.webp",
+    category: "print-apply",
+  },
+  {
     slug: "4pl-swipe",
     name: "4PL swipe",
     tag: "Robust & Simple",
@@ -411,6 +448,19 @@ export const products: Product[] = [
   },
 
   // Hot-Foil Systems
+  {
+    slug: "nano",
+    name: "nano",
+    tag: "Miniature",
+    // Source: product overview 2026, hpdSYSTEM table, and
+    // coding.koenig-bauer.com/en/p/hot-foil-systems (both read 2026-12-29):
+    // print surface max. 15 x 30 mm, max. 500 prints/min, foil length 122 m,
+    // foil feed 2 - 15 mm, print time 50 - 2000 ms, 50 - 200 C.
+    description:
+      "Miniature hot-foil device: 15 x 30 mm print surface, up to 500 prints per minute.",
+    image: "/images/products/hpdsystem-nano.webp",
+    category: "hot-foil",
+  },
   {
     slug: "magno",
     name: "magno",
