@@ -190,7 +190,7 @@ export function Footer() {
                 {productCategoryList.map((category) => (
                   <li key={category.id}>
                     <Link
-                      href={`/products#${category.id}`}
+                      href={`/products/technology/${category.id}`}
                       className="text-muted-foreground hover:text-primary transition-colors text-sm"
                     >
                       {category.label}

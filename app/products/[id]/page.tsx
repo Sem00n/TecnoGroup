@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { Navbar, Footer } from "@/components/layout"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard } from "@/components/animations"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, ChevronRight, Phone, Quote } from "lucide-react"
+import { ArrowRight, ChevronRight, Download, FileText, Phone, Quote } from "lucide-react"
 import {
   getProduct,
   getProductCategoryLabel,
@@ -218,6 +218,31 @@ export default async function ProductPage({ params }: Props) {
                 </StaggerContainer>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Machine brochure - sits at the end of the technical information */}
+      {product.brochure && (
+        <section className="relative py-10 lg:py-12 border-t border-border">
+          <div className="container mx-auto px-6">
+            <ScrollReveal className="max-w-5xl mx-auto">
+              <div className="glass-card p-6 flex flex-col sm:flex-row sm:items-center gap-5">
+                <div className="size-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <FileText className="size-6" />
+                </div>
+                <div className="flex-1">
+                  <h2 className="text-lg font-semibold">{product.brochure.label}</h2>
+                  <p className="text-sm text-muted-foreground mt-1">{product.brochure.note}</p>
+                </div>
+                <Button asChild className="glow-teal shrink-0">
+                  <a href={product.brochure.file} download>
+                    <Download className="size-4" />
+                    Download PDF
+                  </a>
+                </Button>
+              </div>
+            </ScrollReveal>
           </div>
         </section>
       )}

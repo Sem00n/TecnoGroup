@@ -10,7 +10,7 @@ import { categoryLabels } from "@/lib/data"
 const categories = [
   {
     id: "inkjet",
-    href: "/products#continuous-inkjet",
+    href: "/products/technology/continuous-inkjet",
     name: categoryLabels.inkjet,
     description: "High-speed continuous coding for production lines",
     icon: Printer,
@@ -19,7 +19,7 @@ const categories = [
   },
   {
     id: "laser",
-    href: "/products#laser-systems",
+    href: "/products/technology/laser-systems",
     name: categoryLabels.laser,
     description: "Permanent marking without consumables",
     icon: Zap,
@@ -28,7 +28,7 @@ const categories = [
   },
   {
     id: "thermal",
-    href: "/products#thermal-transfer",
+    href: "/products/technology/thermal-transfer",
     name: categoryLabels.thermal,
     description: "High-resolution cartridge-based printing",
     icon: Target,
@@ -37,7 +37,7 @@ const categories = [
   },
   {
     id: "print-apply",
-    href: "/products#print-apply",
+    href: "/products/technology/print-apply",
     name: categoryLabels["print-apply"],
     description: "Automated labeling for logistics",
     icon: Box,
@@ -46,7 +46,7 @@ const categories = [
   },
   {
     id: "vision",
-    href: "/products#hot-foil",
+    href: "/products/technology/hot-foil",
     name: categoryLabels.vision,
     description: "Hot-foil coding for labels and flexible film",
     icon: Eye,

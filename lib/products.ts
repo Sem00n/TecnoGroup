@@ -41,6 +41,13 @@ export interface Product {
    *  covers the machine; a field the datasheet does not state is left out
    *  rather than guessed. */
   specs?: ProductSpecGroup[]
+  /** Manufacturer brochure, served as a file from /public/brochures. */
+  brochure?: {
+    file: string
+    label: string
+    /** What the file actually is, shown under the download. */
+    note: string
+  }
 }
 
 export const products: Product[] = [
@@ -54,6 +61,13 @@ export const products: Product[] = [
       "Compact continuous-inkjet printer: 5 print lines at 32 pixels, 8.4\" touchscreen, solvent recovery.",
     image: "/images/products/mondo.webp",
     category: "continuous-inkjet",
+    // Manufacturer datasheet, 2 pages, downloaded 2026-12-29. KBA-Metronic is the
+    // name Koenig & Bauer Coding used before the 2018 rebrand.
+    brochure: {
+      file: "/brochures/alphajet-mondo-en.pdf",
+      label: "alphaJET mondo datasheet",
+      note: "2 pages, PDF, 0.6 MB - KBA-Metronic / Koenig & Bauer Coding",
+    },
     specs: [
       {
         title: "Print",
@@ -130,6 +144,13 @@ export const products: Product[] = [
       "Continuous-inkjet printer for pigmented and dye-based inks, up to 5 lines at 460 m/min.",
     image: "/images/products/into0.png",
     category: "continuous-inkjet",
+    // Manufacturer datasheet, 2 pages, downloaded 2026-12-29. KBA-Metronic is the
+    // name Koenig & Bauer Coding used before the 2018 rebrand.
+    brochure: {
+      file: "/brochures/alphajet-into-en.pdf",
+      label: "alphaJET into datasheet",
+      note: "2 pages, PDF, 0.3 MB - KBA-Metronic / Koenig & Bauer Coding",
+    },
     specs: [
       {
         title: "Print",
@@ -207,6 +228,13 @@ export const products: Product[] = [
       "Continuous-inkjet printer with a 55 µm nozzle, 48 dots of print height and up to 950 m/min.",
     image: "/images/products/AJ5.webp",
     category: "continuous-inkjet",
+    // K&B publish no single-model datasheet for the 5 X-FP; this is their alphaJET
+    // range brochure (16 pages), which covers the alphaJET5 X. Downloaded 2026-12-29.
+    brochure: {
+      file: "/brochures/koenig-bauer-alphajet-en.pdf",
+      label: "alphaJET series brochure",
+      note: "16 pages, PDF, 1.5 MB - Koenig & Bauer Coding, covers the alphaJET5 X",
+    },
     specs: [
       {
         title: "Print",
@@ -543,10 +571,15 @@ export function getProductTechnologyHref(categoryId: string): string | undefined
   return technologyId ? `/technologies/${encodeURIComponent(technologyId)}` : undefined
 }
 
-/** Anchor on /products for the group a technology belongs to. */
+/** A technology's own products page, listing just that technology's machines. */
+export function getProductCategoryPageHref(categoryId: string): string {
+  return `/products/technology/${categoryId}`
+}
+
+/** The products page for the technology with this id. */
 export function getProductCategoryHrefForTechnology(technologyId: string): string {
   const category = productCategoryList.find((item) => item.technologyId === technologyId)
-  return category ? `/products#${category.id}` : "/products"
+  return category ? getProductCategoryPageHref(category.id) : "/products"
 }
 
 export function getProductsHref(categoryId?: string): string {
