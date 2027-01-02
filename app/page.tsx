@@ -5,10 +5,10 @@ import {
   StatsSection,
   TechnologiesPreview,
   IndustriesSection,
-  TestimonialsSection,
+  ProductsShowcase,
   CTABanner,
 } from "@/components/home"
-import { ThemeToggle } from "@/components/ThemeToggle"
+import { VideoSection } from "@/components/videos/video-section"
 
 export default function HomePage() {
   return (
@@ -19,18 +19,10 @@ export default function HomePage() {
       <StatsSection />
       <TechnologiesPreview />
       <IndustriesSection />
-      <TestimonialsSection />
+      <VideoSection />
+      <ProductsShowcase />
       <CTABanner />
       <Footer />
     </main>
   )
-  return (
-    <div>
-      <ThemeToggle />
-      
-    </div>
-  )
 }
-
-
-

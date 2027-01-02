@@ -4,9 +4,18 @@ import Link from "next/link"
 import { Navbar, Footer } from "@/components/layout"
 import { ScrollReveal, StaggerContainer, StaggerItem, GlowCard } from "@/components/animations"
 import { technologies, categoryLabels } from "@/lib/data"
+import { getProductCategoryHrefForTechnology } from "@/lib/products"
+import { videosForTechnology } from "@/lib/videos"
+import { RelatedVideos } from "@/components/videos/related-videos"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, ArrowRight, CheckCircle, Download, Phone, Mail, Settings } from "lucide-react"
 import type { Metadata } from "next"
+
+/** "printHeight" -> "Print height" */
+function specLabel(key: string): string {
+  const words = key.replace(/([A-Z])/g, " $1").trim().replace(/\s+/g, " ").toLowerCase()
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
 
 interface Props {
   params: Promise<{ id: string }>
@@ -47,6 +56,8 @@ export default async function ProductDetailPage({ params }: Props) {
     .filter((t) => t.category === product.category && t.id !== product.id)
     .slice(0, 3)
 
+  const actionClips = videosForTechnology(product.id)
+
   return (
     <main className="min-h-screen">
       <Navbar />
@@ -59,12 +70,12 @@ export default async function ProductDetailPage({ params }: Props) {
               Home
             </Link>
             <span>/</span>
-            <Link href="/technologies" className="hover:text-foreground transition-colors">
+            <Link href="/products" className="hover:text-foreground transition-colors">
               Technologies
             </Link>
             <span>/</span>
             <Link
-              href={`/technologies?category=${product.category}`}
+              href={getProductCategoryHrefForTechnology(product.id)}
               className="hover:text-foreground transition-colors"
             >
               {categoryLabels[product.category]}
@@ -106,11 +117,11 @@ export default async function ProductDetailPage({ params }: Props) {
             <ScrollReveal direction="right">
               <div>
                 <Link
-                  href="/technologies"
+                  href="/products"
                   className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6"
                 >
                   <ArrowLeft className="size-4" />
-                  Back to Technologies
+                  Back to machines
                 </Link>
 
                 <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold mb-4">{product.name}</h1>
@@ -135,7 +146,7 @@ export default async function ProductDetailPage({ params }: Props) {
                     </a>
                   </Button>
                   <Button variant="outline" size="icon" asChild>
-                    <a href="sales@tgi-coding.com" aria-label="Email us">
+                    <a href="mailto:sales@tgi-coding.com" aria-label="Email us">
                       <Mail className="size-4" />
                     </a>
                   </Button>
@@ -175,8 +186,8 @@ export default async function ProductDetailPage({ params }: Props) {
                 value && (
                   <StaggerItem key={key}>
                     <div className="glass-card p-4 text-center h-full">
-                      <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">
-                        {key.replace(/([A-Z])/g, " $1").trim()}
+                      <p className="text-xs text-muted-foreground tracking-wide mb-2">
+                        {specLabel(key)}
                       </p>
                       <p className="font-semibold text-primary">{value}</p>
                     </div>
@@ -207,6 +218,15 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* In Action */}
+      {actionClips.length > 0 && (
+        <section className="relative py-16 bg-muted/20">
+          <div className="container mx-auto px-6">
+            <RelatedVideos videos={actionClips} />
+          </div>
+        </section>
+      )}
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
@@ -253,7 +273,6 @@ export default async function ProductDetailPage({ params }: Props) {
       {/* CTA Section */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20" />
-        <div className="absolute inset-0 grid-pattern opacity-50" />
 
         <div className="relative container mx-auto px-6 text-center">
           <ScrollReveal>
@@ -271,7 +290,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href="tel:+20123456789">
+                <a href="tel:+201227438215">
                   <Phone className="size-4" />
                   Speak to an Expert
                 </a>

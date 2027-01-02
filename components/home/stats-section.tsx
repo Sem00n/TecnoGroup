@@ -7,7 +7,6 @@ export function StatsSection() {
   return (
     <section className="relative py-20 bg-muted/30 overflow-hidden">
       {/* Background Effects */}
-      <div className="absolute inset-0 grid-pattern opacity-30" />
       <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] gradient-radial-teal opacity-20" />
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] gradient-radial-teal opacity-20" />
 
