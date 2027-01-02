@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Oswald, Archivo, JetBrains_Mono } from "next/font/google"
+import { Oswald, Archivo, JetBrains_Mono, Lato, Allura } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Providers } from "./providers"
 import "./globals.css"
@@ -22,6 +22,20 @@ const geistMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
   weight: ["400", "500"]
+})
+
+const lato = Lato({
+  subsets: ["latin"],
+  variable: "--font-lato",
+  weight: ["700"],
+  display: "swap"
+})
+
+const allura = Allura({
+  subsets: ["latin"],
+  variable: "--font-allura",
+  weight: "400",
+  display: "swap"
 })
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tgi-coding.com"
@@ -102,7 +116,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${sora.variable} ${geistMono.variable}`}
+      className={`${inter.variable} ${sora.variable} ${geistMono.variable} ${lato.variable} ${allura.variable}`}
     >
       <body className="font-sans antialiased min-h-screen bg-background text-foreground">
         <Providers>

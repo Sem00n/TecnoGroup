@@ -80,8 +80,18 @@ export function Navbar() {
                 priority
               />
               <div className="flex flex-col">
-                <span className="font-bold text-lg leading-tight">Tecno Germany Int</span>
-                <span className="text-xs text-muted-foreground leading-tight">Industrial Solutions</span>
+                <span
+                  className="font-bold text-lg leading-tight"
+                  style={{ fontFamily: "var(--font-lato)" }}
+                >
+                  Tecno Germany Int
+                </span>
+                <span
+                  className="text-xs text-muted-foreground leading-tight"
+                  style={{ fontFamily: "var(--font-allura)" }}
+                >
+                  All Coding technology
+                </span>
               </div>
             </Link>
 

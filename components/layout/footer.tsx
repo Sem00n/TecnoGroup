@@ -138,11 +138,17 @@ export function Footer() {
                 />
 
                 <div className="flex flex-col">
-                  <span className="font-bold text-lg leading-tight">
+                  <span
+                    className="font-bold text-lg leading-tight"
+                    style={{ fontFamily: "var(--font-lato)" }}
+                  >
                     Tecno Germany Int
                   </span>
-                  <span className="text-xs text-muted-foreground leading-tight">
-                    Industrial Solutions
+                  <span
+                    className="text-xs text-muted-foreground leading-tight"
+                    style={{ fontFamily: "var(--font-allura)" }}
+                  >
+                    All Coding technology
                   </span>
                 </div>
               </Link>
