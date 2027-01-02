@@ -145,7 +145,7 @@ export function Footer() {
                     Tecno Germany Int
                   </span>
                   <span
-                    className="text-xs text-muted-foreground leading-tight"
+                    className="text-sm text-muted-foreground leading-tight"
                     style={{ fontFamily: "var(--font-allura)" }}
                   >
                     All Coding technology
